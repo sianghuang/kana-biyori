@@ -52,6 +52,7 @@ legend { color: var(--muted); font-size: .72rem; margin-bottom: 4px; }
 #meaning, #audio-status { color: var(--muted); font-size: .83rem; }
 .actions button { background: transparent; border: 1px solid #c9cbbf; border-radius: 8px; margin-top: 10px; padding: 6px 16px; font-weight: 650; }
 .actions .primary { background: var(--ink); border-color: var(--ink); color: white; }
+.actions .listen-button { background: #f8eee6; border-color: #d8ad91; color: #81472f; font-weight: 750; }
 #keyboard { margin-top: 12px; padding: 14px; }
 .keyboard-top { gap: 5px; margin-bottom: 12px; }
 #groups { gap: 2px; padding: 3px; background: #eeede6; border-radius: 9px; }
