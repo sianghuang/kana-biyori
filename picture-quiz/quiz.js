@@ -28,6 +28,7 @@ function setPhase(value) {
   const guessing = value === 'playing' || value === 'wrong';
   const finished = value === 'correct' || value === 'revealed';
   keyboard.hidden = !guessing;
+  byId('listen').hidden = !guessing;
   byId('reveal').hidden = !guessing;
   byId('next').hidden = !finished;
   byId('answer').hidden = !finished;
@@ -78,6 +79,15 @@ function voicePreference() {
   }
 }
 
+function speakWord() {
+  const status = byId('audio-status');
+  status.textContent = '';
+  window.KanaJapaneseSpeech.speak(current.reading, {
+    preference: voicePreference(),
+    onError: () => { status.textContent = '此裝置目前無法播放日語發音。'; }
+  });
+}
+
 function finish(correct) {
   if (phase !== 'playing' && phase !== 'wrong') return;
   guess = current.reading;
@@ -87,10 +97,7 @@ function finish(correct) {
   byId('word').textContent = current.word;
   byId('meaning').textContent = current.meaning;
   byId('next').focus();
-  window.KanaJapaneseSpeech.speak(current.reading, {
-    preference: voicePreference(),
-    onError: () => { byId('audio-status').textContent = '此裝置目前無法播放日語發音。'; }
-  });
+  speakWord();
 }
 
 function enterKana(kana) {
@@ -201,6 +208,7 @@ byId('erase').addEventListener('click', () => {
   drawSlots();
   prompt();
 });
+byId('listen').addEventListener('click', speakWord);
 byId('reveal').addEventListener('click', () => finish(false));
 byId('next').addEventListener('click', () => nextQuestion());
 byId('retry').addEventListener('click', () => {
