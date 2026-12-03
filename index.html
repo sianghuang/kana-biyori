@@ -147,7 +147,6 @@ body{background:#f7f6f2}
 .anime-easter-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#9e9287;font-size:11px;margin-top:3px}
 .anime-easter-meta button{font:inherit;border:1px solid #e7d3c5;border-radius:20px;background:#fffcf9;color:#b46351;font-size:12px;font-weight:700;padding:7px 12px}
 @media(max-width:750px){.anime-easter-title{font-size:14px}.anime-easter details summary{padding:12px}}
-.main-kana.ready-kana{font-size:clamp(105px,12vw,144px);font-weight:350;color:#b9beb8;filter:none;user-select:none}
 
 /* Independent anime sentence practice: compact entry, without changing card controls. */
 .anime-practice-link{display:flex;align-items:center;gap:12px;min-height:49px;margin:2px 0 0;padding:11px 16px;border:1px solid #e5dfd5;background:#f2eee6;border-radius:12px;text-decoration:none;color:#48594d;transition:background .15s,border-color .15s}
@@ -200,14 +199,14 @@ body{background:#f7f6f2}
             </div>
           </details>
         </div>
-        <div class="flashcard" id="flashcard" aria-live="polite">
+        <div class="flashcard" id="flashcard" tabindex="-1" aria-live="polite">
           <div class="card-topline">
-            <span class="card-id" id="cardId">準備開始</span>
+            <span class="card-id" id="cardId">第 1 題</span>
             <span class="card-script" id="scriptName">五十音練習</span>
           </div>
           <div class="card-front" id="frontView">
-            <div class="kana-container"><div class="kana-halo" aria-hidden="true"></div><div class="main-kana ready-kana" id="mainKana">?</div></div>
-            <div class="card-help-text" id="questionPrompt">準備好了嗎？</div>
+            <div class="kana-container"><div class="kana-halo" aria-hidden="true"></div><div class="main-kana" id="mainKana">あ</div></div>
+            <div class="card-help-text" id="questionPrompt">試著唸出這個假名</div>
             <button type="button" class="kana-sound question-sound hidden" id="playKanaFront" aria-label="聽目前假名的發音"><span aria-hidden="true">♪</span> 聽發音</button>
           </div>
           <div class="card-answer hidden" id="answerView">
@@ -249,7 +248,7 @@ body{background:#f7f6f2}
         </div>
 
         <div class="controls-row">
-          <button class="primary-button" id="actionBtn" type="button">開始練習 <span class="btn-arrow" aria-hidden="true">→</span></button>
+          <button class="primary-button" id="actionBtn" type="button">看答案 <span class="btn-arrow" aria-hidden="true">→</span></button>
           <button class="secondary-button" id="skipBtn" type="button" disabled>略過 <span aria-hidden="true">↷</span></button>
         </div>
         
@@ -1034,9 +1033,25 @@ const $$=sel=>[...document.querySelectorAll(sel)];
 const safeStorage={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 const STORE='kanabiyori_state_v2';
 const ANIME_QUOTES=(window.KANA_ANIME_QUOTES||'').split('\n').map(line=>line.trim()).filter(line=>line&&!line.startsWith('#')).map((line,id)=>{const [text,reading,roman,meaning,series]=line.split('|');return {id,text,reading,roman,meaning,series}}).filter(q=>q.text&&q.reading&&q.roman&&q.meaning&&q.series);
-const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const today=(d=new Date())=>{return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 let saved={};try{saved=JSON.parse(safeStorage.get(STORE)||'{}')||{}}catch{}
 const state={animeEnabled:saved.animeDefaultOnApplied===true?saved.animeEnabled!==false:true,animeRecent:Array.isArray(saved.animeRecent)?saved.animeRecent:[],animeBonus:null,mode:['hiragana','katakana','mixed'].includes(saved.mode)?saved.mode:'hiragana',advanced:!!saved.advanced,voiceId:typeof saved.voiceId==='string'&&saved.voiceId!=='auto'&&!/(?:kyoto|kyoko|kyōko|kyouko|きょうこ|京都)/i.test(saved.voiceId)?saved.voiceId:'google',level:['all','N3','N4','N5'].includes(saved.level)?saved.level:'all',stage:'ready',card:null,primary:null,extras:[],serial:0,completed:typeof saved.completed==='number'?saved.completed:0,uniqueAll:new Set(Array.isArray(saved.uniqueAll)?saved.uniqueAll:[]),dailyDate:saved.dailyDate===today()?saved.dailyDate:today(),dailyCount:saved.dailyDate===today()?(saved.dailyCount||0):0,dailySeen:new Set(saved.dailyDate===today()&&Array.isArray(saved.dailySeen)?saved.dailySeen:[]),recent:saved.recent&&typeof saved.recent==='object'?saved.recent:{},lastKana:saved.lastKana||'',vocab:[],candidatesCache:new Map(),currentUsed:new Set(),remoteCount:0};
+// Refresh the novelty boost at local midnight, 08:00 and 16:00.
+function practicePeriod(date=new Date()){
+  return today(date)+'/'+Math.floor(date.getHours()/8);
+}
+const periodProgress={
+  key:saved.periodKey,
+  answered:Number.isSafeInteger(saved.periodAnswered)&&saved.periodAnswered>=0?saved.periodAnswered:0
+};
+function currentPeriod(){
+  const key=practicePeriod();
+  if(periodProgress.key!==key){
+    periodProgress.key=key;
+    periodProgress.answered=0;
+  }
+  return periodProgress;
+}
 const kanaToHira=(s='')=>[...String(s)].map(ch=>{const n=ch.charCodeAt(0);return n>=0x30a1&&n<=0x30f6?String.fromCharCode(n-0x60):ch}).join('');
 const hiraToKata=(s='')=>[...String(s)].map(ch=>{const n=ch.charCodeAt(0);return n>=0x3041&&n<=0x3096?String.fromCharCode(n+0x60):ch}).join('');
 function toRomaji(input){let s=kanaToHira(input),out='';for(let i=0;i<s.length;i++){const ch=s[i],next=s[i+1]||'';if(ch==='っ'){let nxt=DIGRAPHS[next+(s[i+2]||'')]||ROMAJI[next]||'';out+=nxt.startsWith('ch')?'t':nxt[0]||'';continue}if(ch==='ー'){let m=out.match(/[aeiou]$/);out+=m?m[0]:'-';continue}if(ch==='ん'){out+='n';if(/[あいうえおやゆよ]/.test(next))out+="'";continue}const pair=DIGRAPHS[ch+next];if(pair){out+=pair;i++;continue}out+=ROMAJI[ch]||ch}return out}
@@ -1094,7 +1109,7 @@ function updateVocabCount(){
     &&scripts.some(script=>isWordForScript(w.word,script)));
   el('vocabCount').textContent=available.length.toLocaleString('zh-TW');
 }
-function persist(){safeStorage.set(STORE,JSON.stringify({animeDefaultOnApplied:true,animeEnabled:state.animeEnabled,animeRecent:state.animeRecent,mode:state.mode,advanced:state.advanced,voiceId:state.voiceId,level:state.level,completed:state.completed,uniqueAll:[...state.uniqueAll],dailyDate:state.dailyDate,dailyCount:state.dailyCount,dailySeen:[...state.dailySeen],recent:state.recent,lastKana:state.lastKana}))}
+function persist(){safeStorage.set(STORE,JSON.stringify({animeDefaultOnApplied:true,animeEnabled:state.animeEnabled,animeRecent:state.animeRecent,mode:state.mode,advanced:state.advanced,voiceId:state.voiceId,level:state.level,completed:state.completed,periodKey:periodProgress.key,periodAnswered:periodProgress.answered,uniqueAll:[...state.uniqueAll],dailyDate:state.dailyDate,dailyCount:state.dailyCount,dailySeen:[...state.dailySeen],recent:state.recent,lastKana:state.lastKana}))}
 function ensureToday(){if(state.dailyDate!==today()){state.dailyDate=today();state.dailyCount=0;state.dailySeen.clear()}}
 function updateStats(){ensureToday();el('todayQuick').textContent=`今日 ${state.dailyCount} 題`;el('dailyCount').textContent=state.dailyCount;el('uniqueCount').textContent=state.dailySeen.size;const count=BASIC.filter(c=>state.uniqueAll.has(c)).length;el('progressFraction').textContent=`${count}/46`;el('progressFill').style.width=`${(count/46*100).toFixed(1)}%`;el('progressBar').setAttribute('aria-valuenow',count)}
 function randomShuffle(arr){for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
@@ -1104,7 +1119,9 @@ function chooseKana(script){
   let bag=(supported.length?supported:all).filter(ch=>ch!==state.lastKana);
   if(!bag.length)bag=supported.length?supported:all;
   const unseen=bag.filter(ch=>!state.uniqueAll.has(ch));
-  if(unseen.length&&Math.random()<.43)bag=unseen;
+  // Keep the regular draw open to every eligible sound, including reviews.
+  const noveltyBoost=.43+.25*Math.max(0,1-currentPeriod().answered/5);
+  if(unseen.length&&Math.random()<noveltyBoost)bag=unseen;
   return bag[Math.floor(Math.random()*bag.length)];
 }
 function isWordForScript(word,script){
@@ -1139,15 +1156,23 @@ function chooseWord(hira,script,excluded=new Set()){
   return word;
 }
 function fetchExamples(){const curr=state.card;if(!curr)return;const chosen=new Set();const primary=chooseWord(curr.hira,curr.script,chosen);if(!primary){state.primary=null;state.extras=[];return}state.primary=primary;chosen.add(primary.id);state.currentUsed.add(primary.id);state.extras=[];for(let i=0;i<2;i++){const w=chooseWord(curr.hira,curr.script,chosen);if(!w)break;chosen.add(w.id);state.extras.push(w)}}
-function showQuestion(forceKana){if('speechSynthesis'in window)window.speechSynthesis.cancel();const script=state.mode==='mixed'?(Math.random()<.5?'hiragana':'katakana'):state.mode,hira=forceKana||chooseKana(script);state.serial++;state.stage='question';state.card={hira,script};state.primary=null;state.extras=[];state.animeBonus=null;el('animeEaster').classList.add('hidden');el('animeBonusDetails').open=false;state.currentUsed=new Set();state.lastKana=hira;el('cardId').textContent=`第 ${state.serial} 題`;el('scriptName').textContent=script==='katakana'?'KATAKANA · 片假名':'HIRAGANA · 平假名';el('mainKana').textContent=script==='katakana'?hiraToKata(hira):hira;el('mainKana').classList.remove('ready-kana');el('questionPrompt').textContent='先唸唸看';el('flashcard').classList.remove('revealed');el('answerView').classList.add('hidden');el('frontView').classList.remove('hidden');el('playKanaFront').classList.remove('hidden');el('actionBtn').innerHTML='看答案 <span class="btn-arrow" aria-hidden="true">→</span>';el('skipBtn').disabled=false;refreshGrid();persist()}
-function onAction(){if(state.stage==='ready'||state.stage==='answer'){showQuestion();return}showAnswer()}
-function markRead(){ensureToday();state.dailyCount++;state.completed++;state.uniqueAll.add(state.card.hira);state.dailySeen.add(`${state.card.script}:${state.card.hira}`);updateStats();persist()}
+function showQuestion(forceKana){if('speechSynthesis'in window)window.speechSynthesis.cancel();const script=state.mode==='mixed'?(Math.random()<.5?'hiragana':'katakana'):state.mode,hira=forceKana||chooseKana(script);state.serial++;state.stage='question';state.card={hira,script};state.primary=null;state.extras=[];state.animeBonus=null;el('animeEaster').classList.add('hidden');el('animeBonusDetails').open=false;state.currentUsed=new Set();state.lastKana=hira;el('cardId').textContent=`第 ${state.serial} 題`;el('scriptName').textContent=script==='katakana'?'KATAKANA · 片假名':'HIRAGANA · 平假名';el('mainKana').textContent=script==='katakana'?hiraToKata(hira):hira;el('questionPrompt').textContent=state.serial===1?'試著唸出這個假名':'先唸唸看';el('flashcard').classList.remove('revealed');el('answerView').classList.add('hidden');el('frontView').classList.remove('hidden');el('playKanaFront').classList.remove('hidden');el('actionBtn').innerHTML='看答案 <span class="btn-arrow" aria-hidden="true">→</span>';el('skipBtn').disabled=false;refreshGrid();persist()}
+function onAction(){if(state.stage==='answer'){showQuestion();return}showAnswer()}
+function markRead(){ensureToday();currentPeriod().answered++;state.dailyCount++;state.completed++;state.uniqueAll.add(state.card.hira);state.dailySeen.add(`${state.card.script}:${state.card.hira}`);updateStats();persist()}
 function showAnswer(){if(!state.card||state.stage!=='question')return;state.stage='answer';markRead();fetchExamples();const k=state.card.hira,rom=k==='を'?'wo · o':ROMAJI[k]||toRomaji(k);el('kanaRoman').textContent=`${state.card.script==='katakana'?hiraToKata(k):k}  ·  ${rom}`;el('kanaNote').textContent=k==='を'?'助詞通常讀作 o':k==='ん'?'常出現在詞中或詞尾':'';el('skipBtn').disabled=true;el('flashcard').classList.add('revealed');el('frontView').classList.add('hidden');el('answerView').classList.remove('hidden');renderWord();showAnimeBonus();el('actionBtn').innerHTML='下一題 <span class="btn-arrow" aria-hidden="true">→</span>';refreshGrid();persist()}
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function highlightedReading(reading,k){const r=String(reading),c=kanaToHira(k);let out='';for(const ch of r){out+=kanaToHira(ch)===c?`<mark>${escapeHTML(ch)}</mark>`:escapeHTML(ch)}return out}
 function renderWord(){const w=state.primary,c=state.card;if(!w){el('wordText').textContent='—';el('wordReading').textContent='';el('wordMeaning').textContent=c.script==='katakana'?'此音暫無常見的純片假名例字':'此音暫無符合等級的例字';el('wordLevel').textContent='例字';el('wordTopic').textContent='';el('wordEnglish').textContent='';el('matchTag').textContent='';el('extraWords').replaceChildren();el('newExample').disabled=true;el('playSound').disabled=true;return}el('newExample').disabled=false;el('playSound').disabled=false;el('wordText').textContent=w.word;el('wordLevel').textContent=w.level;el('wordTopic').textContent=w.topic;const shownReading=c.script==='katakana'?hiraToKata(w.reading):w.reading;el('wordReading').innerHTML=`${highlightedReading(shownReading,c.hira)} <span>${escapeHTML(w.roman||toRomaji(w.reading))}</span>`;el('wordMeaning').textContent=w.zh;el('wordEnglish').textContent=w.en;const realKata=/[ァ-ヺ]/.test(w.word);el('matchTag').textContent=c.hira==='を'?'助詞短句':'';const extra=el('extraWords');extra.replaceChildren();for(const item of state.extras){const btn=document.createElement('button');btn.className='extra-chip';btn.type='button';const strong=document.createElement('strong');strong.textContent=item.word;btn.append(strong,document.createTextNode(` · ${item.zh+' / '+item.en}`));btn.title='點擊換成此單字';btn.addEventListener('click',()=>{state.extras=state.extras.filter(x=>x.id!==item.id);if(state.primary)state.extras.unshift(state.primary);state.primary=item;renderWord()});extra.append(btn)}}
 function changeExample(){if(!state.card||state.stage!=='answer')return;const excl=new Set(state.currentUsed);const next=chooseWord(state.card.hira,state.card.script,excl)||chooseWord(state.card.hira,state.card.script,new Set([state.primary?.id]));if(!next)return;state.primary=next;state.currentUsed.add(next.id);const selected=new Set([next.id]);state.extras=[];for(let i=0;i<2;i++){const x=chooseWord(state.card.hira,state.card.script,selected);if(!x)break;selected.add(x.id);state.extras.push(x)}renderWord();persist()}
-function refreshGrid(){const container=el('kanaGrid');container.replaceChildren();const rows=state.advanced?[...BASIC_ROWS,...VOICED_ROWS]:BASIC_ROWS;for(const row of rows){for(const ch of row){const btn=document.createElement('button');btn.type='button';btn.className='kana-cell';if(ch){btn.textContent=state.mode==='katakana'?hiraToKata(ch):ch;btn.setAttribute('aria-label',`練習 ${ch}`);if(state.uniqueAll.has(ch))btn.classList.add('seen');if(state.card?.hira===ch)btn.classList.add('current');btn.addEventListener('click',()=>showQuestion(ch))}else{btn.disabled=true;btn.setAttribute('aria-hidden','true')}container.append(btn)}}}
+function selectFromGrid(ch){
+  showQuestion(ch);
+  if(!window.matchMedia('(max-width: 750px)').matches)return;
+  const card=el('flashcard');
+  card.focus({preventScroll:true});
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  card.scrollIntoView({block:'start',behavior:reducedMotion?'instant':'smooth'});
+}
+function refreshGrid(){const container=el('kanaGrid');container.replaceChildren();const rows=state.advanced?[...BASIC_ROWS,...VOICED_ROWS]:BASIC_ROWS;for(const row of rows){for(const ch of row){const btn=document.createElement('button');btn.type='button';btn.className='kana-cell';if(ch){btn.textContent=state.mode==='katakana'?hiraToKata(ch):ch;btn.setAttribute('aria-label',`練習 ${ch}`);if(state.uniqueAll.has(ch))btn.classList.add('seen');if(state.card?.hira===ch)btn.classList.add('current');btn.addEventListener('click',()=>selectFromGrid(ch))}else{btn.disabled=true;btn.setAttribute('aria-hidden','true')}container.append(btn)}}}
 function setMode(next){if(state.mode===next)return;state.mode=next;updateVocabCount();$$('.mode-btn').forEach(b=>{const active=b.dataset.mode===next;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});refreshGrid();if(state.card){const hira=state.card.hira;showQuestion(hira)}persist()}
 function toggleAdvanced(checked){state.advanced=checked;if(state.card&&!possibleKana().includes(state.card.hira))showQuestion();refreshGrid();persist()}
 function setLevel(v){state.level=v;state.candidatesCache.clear();updateVocabCount();if(state.stage==='answer'){fetchExamples();renderWord()}persist()}
@@ -1251,7 +1276,11 @@ function init(){setupSettingsDismiss();
   }
   el('voiceSelect').addEventListener('change',event=>{state.voiceId=event.target.value;persist()});
   document.querySelector('.settings-details')?.addEventListener('toggle',refreshVoiceOptions);
-  el('previewVoice').addEventListener('click',()=>{refreshVoiceOptions();playJapanese('こんにちは。日本語の発音を練習しましょう。',.86)});el('animeSwitch').checked=state.animeEnabled;el('advancedSwitch').checked=state.advanced;el('levelSelect').value=state.level;$$('.mode-btn').forEach(btn=>{btn.classList.toggle('active',btn.dataset.mode===state.mode);btn.setAttribute('aria-pressed',String(btn.dataset.mode===state.mode));btn.addEventListener('click',()=>setMode(btn.dataset.mode))});el('actionBtn').addEventListener('click',onAction);el('skipBtn').addEventListener('click',()=>showQuestion());el('advancedSwitch').addEventListener('change',e=>toggleAdvanced(e.target.checked));el('animeSwitch').addEventListener('change',e=>toggleAnime(e.target.checked));el('animeQuotePlay').addEventListener('click',()=>{if(state.animeBonus)playJapanese(state.animeBonus.reading,.78)});el('levelSelect').addEventListener('change',e=>setLevel(e.target.value));el('newExample').addEventListener('click',changeExample);el('playSound').addEventListener('click',speak);el('playKanaFront').addEventListener('click',speakKana);el('playKanaAnswer').addEventListener('click',speakKana);el('helpBtn').addEventListener('click',()=>el('helpDialog').showModal());el('closeHelp').addEventListener('click',()=>el('helpDialog').close());el('helpDialog').addEventListener('click',e=>{if(e.target===el('helpDialog'))el('helpDialog').close()});document.addEventListener('keydown',e=>{if(e.repeat||el('helpDialog').open)return;const tag=document.activeElement?.tagName;if(['BUTTON','INPUT','SELECT','TEXTAREA','A'].includes(tag))return;if(e.code==='KeyP'){e.preventDefault();speakKana();return}if(!['Space','Enter'].includes(e.code))return;e.preventDefault();onAction()});window.addEventListener('beforeunload',persist);refreshGrid();updateStats();buildWords();}
+  el('previewVoice').addEventListener('click',()=>{refreshVoiceOptions();playJapanese('こんにちは。日本語の発音を練習しましょう。',.86)});el('animeSwitch').checked=state.animeEnabled;el('advancedSwitch').checked=state.advanced;el('levelSelect').value=state.level;$$('.mode-btn').forEach(btn=>{btn.classList.toggle('active',btn.dataset.mode===state.mode);btn.setAttribute('aria-pressed',String(btn.dataset.mode===state.mode));btn.addEventListener('click',()=>setMode(btn.dataset.mode))});el('actionBtn').addEventListener('click',onAction);el('skipBtn').addEventListener('click',()=>showQuestion());el('advancedSwitch').addEventListener('change',e=>toggleAdvanced(e.target.checked));el('animeSwitch').addEventListener('change',e=>toggleAnime(e.target.checked));el('animeQuotePlay').addEventListener('click',()=>{if(state.animeBonus)playJapanese(state.animeBonus.reading,.78)});el('levelSelect').addEventListener('change',e=>setLevel(e.target.value));el('newExample').addEventListener('click',changeExample);el('playSound').addEventListener('click',speak);el('playKanaFront').addEventListener('click',speakKana);el('playKanaAnswer').addEventListener('click',speakKana);el('helpBtn').addEventListener('click',()=>el('helpDialog').showModal());el('closeHelp').addEventListener('click',()=>el('helpDialog').close());el('helpDialog').addEventListener('click',e=>{if(e.target===el('helpDialog'))el('helpDialog').close()});document.addEventListener('keydown',e=>{if(e.repeat||el('helpDialog').open)return;const tag=document.activeElement?.tagName;if(['BUTTON','INPUT','SELECT','TEXTAREA','A'].includes(tag))return;if(e.code==='KeyP'){e.preventDefault();speakKana();return}if(!['Space','Enter'].includes(e.code))return;e.preventDefault();onAction()});window.addEventListener('beforeunload',persist);
+  updateStats();
+  buildWords();
+  showQuestion(state.completed===0&&!state.lastKana?'あ':undefined);
+}
 init();
 })();
 
