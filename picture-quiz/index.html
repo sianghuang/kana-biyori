@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>看圖填假名 · かな日和</title>
+  <link rel="stylesheet" href="./quiz.css">
+  <script defer src="../japanese-speech.js"></script>
+  <script defer src="./quiz.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><span class="seal" lang="ja">か</span><strong lang="ja">かな日和</strong></a>
+    <a href="../" class="home">← 五十音練習</a>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>看圖填假名</h1>
+      <fieldset id="levels">
+        <legend>出題級別（可複選）</legend>
+        <label><input type="checkbox" value="N5" checked><span>N5</span></label>
+        <label><input type="checkbox" value="N4"><span>N4</span></label>
+        <label><input type="checkbox" value="N3"><span>N3</span></label>
+      </fieldset>
+    </div>
+    <section class="sheet" aria-label="看圖作答">
+      <div class="card-top"><span id="number">題目載入中</span><span id="subject"></span></div>
+      <div id="picture"></div>
+      <div id="slots" lang="ja" aria-hidden="true"></div>
+      <div id="message" role="status"></div>
+      <div id="answer" hidden><strong lang="ja" id="word"></strong><span id="meaning"></span></div>
+      <small id="audio-status" role="status"></small>
+      <div class="actions">
+        <button id="reveal" hidden>我不會</button>
+        <button id="next" class="primary" hidden>下一題 →</button>
+        <button id="retry" hidden>重新載入</button>
+      </div>
+    </section>
+    <section id="keyboard" aria-label="五十音鍵盤" hidden>
+      <div class="keyboard-top">
+        <div id="groups" role="group" aria-label="假名種類">
+          <button data-group="basic" aria-pressed="true">清音</button>
+          <button data-group="voiced" aria-pressed="false">濁音・半濁音</button>
+          <button data-group="small" aria-pressed="false">小字</button>
+        </div>
+        <button id="erase" aria-label="刪除最後一個假名" disabled>⌫ 刪除</button>
+      </div>
+      <div id="keys" lang="ja"></div>
+    </section>
+    <footer>插圖來自 <a href="https://openmoji.org/">OpenMoji</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>） · <a href="./words.json">查看題庫</a></footer>
+  </main>
+</body>
+</html>

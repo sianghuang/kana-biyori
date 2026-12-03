@@ -1,0 +1,211 @@
+'use strict';
+
+const byId = id => document.getElementById(id);
+const sheet = document.querySelector('.sheet');
+const levels = byId('levels');
+const picture = byId('picture');
+const keyboard = byId('keyboard');
+const keys = byId('keys');
+const message = byId('message');
+const layouts = {
+  basic: ['あかさたなはまやらわ', 'いきしちにひみ　り　', 'うくすつぬふむゆる　', 'えけせてねへめ　れ　', 'おこそとのほもよろを', 'んー'],
+  voiced: ['がざだばぱ', 'ぎじぢびぴ', 'ぐずづぶぷ', 'げぜでべぺ', 'ごぞどぼぽ'],
+  small: ['ゃゅょっぁぃぅぇぉゎ']
+};
+
+let words = [];
+let current = null;
+let guess = '';
+let round = 0;
+let phase = 'loading';
+let loadTimer;
+const seen = new Set();
+const unavailable = new Set();
+
+function setPhase(value) {
+  phase = value;
+  sheet.dataset.state = value;
+  const guessing = value === 'playing' || value === 'wrong';
+  const finished = value === 'correct' || value === 'revealed';
+  keyboard.hidden = !guessing;
+  byId('reveal').hidden = !guessing;
+  byId('next').hidden = !finished;
+  byId('answer').hidden = !finished;
+  byId('retry').hidden = value !== 'error';
+}
+
+function drawKeys(group) {
+  for (const button of byId('groups').children) {
+    button.setAttribute('aria-pressed', String(button.dataset.group === group));
+  }
+  keys.dataset.group = group;
+  keys.replaceChildren();
+  for (const row of layouts[group]) {
+    for (const kana of row) {
+      if (kana === '　') {
+        keys.append(document.createElement('span'));
+        continue;
+      }
+      const button = document.createElement('button');
+      button.textContent = kana;
+      keys.append(button);
+    }
+  }
+}
+
+function drawSlots() {
+  const slots = Array.from(current.reading, (_, index) => {
+    const slot = document.createElement('span');
+    slot.textContent = guess[index] || '';
+    if (index === guess.length) slot.className = 'cursor';
+    return slot;
+  });
+  byId('slots').replaceChildren(...slots);
+  byId('erase').disabled = !guess.length;
+}
+
+function prompt() {
+  message.textContent = guess
+    ? '已輸入 ' + guess + '（' + guess.length + '／' + current.reading.length + '）'
+    : '用下方鍵盤填入 ' + current.reading.length + ' 個平假名。';
+}
+
+function voicePreference() {
+  try {
+    return JSON.parse(localStorage.getItem('kanabiyori_state_v2'))?.voiceId;
+  } catch {
+    return undefined;
+  }
+}
+
+function finish(correct) {
+  if (phase !== 'playing' && phase !== 'wrong') return;
+  guess = current.reading;
+  drawSlots();
+  setPhase(correct ? 'correct' : 'revealed');
+  message.textContent = correct ? '答對了！' : '這題的答案';
+  byId('word').textContent = current.word;
+  byId('meaning').textContent = current.meaning;
+  byId('next').focus();
+  window.KanaJapaneseSpeech.speak(current.reading, {
+    preference: voicePreference(),
+    onError: () => { byId('audio-status').textContent = '此裝置目前無法播放日語發音。'; }
+  });
+}
+
+function enterKana(kana) {
+  if (phase !== 'playing' && phase !== 'wrong') return;
+  if (phase === 'wrong') guess = '';
+  guess += kana;
+  drawSlots();
+  if (guess === current.reading) {
+    finish(true);
+  } else if (guess.length === current.reading.length) {
+    setPhase('wrong');
+    message.textContent = '再試一次。可刪除修改，也可以直接按假名重新拼寫。';
+  } else {
+    setPhase('playing');
+    prompt();
+  }
+}
+
+function nextQuestion(failures = 0) {
+  clearTimeout(loadTimer);
+  window.KanaJapaneseSpeech.stop();
+  const previous = current;
+  current = null;
+  guess = '';
+  setPhase('loading');
+  picture.replaceChildren();
+  byId('slots').replaceChildren();
+  byId('subject').textContent = '';
+  byId('number').textContent = '看圖填字';
+  byId('audio-status').textContent = '';
+  const selected = new Set(Array.from(levels.querySelectorAll(':checked'), input => input.value));
+  if (!selected.size) {
+    message.textContent = '選擇至少一個級別即可出題。';
+    return;
+  }
+  const pool = words.filter(word => selected.has(word.level) && !unavailable.has(word));
+  if (!pool.length || failures >= 3) {
+    setPhase('error');
+    message.textContent = '題目圖片暫時無法載入，請重新載入。';
+    return;
+  }
+  let remaining = pool.filter(word => !seen.has(word));
+  if (!remaining.length) {
+    pool.forEach(word => seen.delete(word));
+    remaining = pool.length > 1 ? pool.filter(word => word !== previous) : pool;
+  }
+  const word = remaining[Math.floor(Math.random() * remaining.length)];
+  current = word;
+  message.textContent = '圖片載入中…';
+  const image = new Image();
+  image.hidden = true;
+  image.alt = word.meaning;
+  image.onload = () => {
+    if (!picture.contains(image)) return;
+    clearTimeout(loadTimer);
+    seen.add(word);
+    round += 1;
+    byId('number').textContent = '第 ' + round + ' 題';
+    byId('subject').textContent = word.level + ' · ' + word.category;
+    image.hidden = false;
+    setPhase('playing');
+    drawSlots();
+    drawKeys('basic');
+    prompt();
+  };
+  function skipImage() {
+    if (!picture.contains(image)) return;
+    unavailable.add(word);
+    nextQuestion(failures + 1);
+  }
+  image.onerror = skipImage;
+  picture.append(image);
+  loadTimer = setTimeout(skipImage, 7000);
+  image.src = word.imageUrl;
+}
+
+async function loadBank() {
+  levels.disabled = true;
+  setPhase('loading');
+  message.textContent = '題庫載入中…';
+  try {
+    const response = await fetch('./words.json');
+    if (!response.ok) throw new Error('Vocabulary unavailable');
+    words = (await response.json()).words;
+    nextQuestion();
+  } catch {
+    setPhase('error');
+    message.textContent = '題庫暫時無法載入，請重試。';
+  } finally {
+    levels.disabled = false;
+  }
+}
+
+levels.addEventListener('change', () => {
+  if (!words.length) return;
+  const selected = levels.querySelectorAll(':checked');
+  if (!Array.from(selected).some(input => input.value === current?.level)) nextQuestion();
+});
+byId('groups').addEventListener('click', event => {
+  if (event.target.dataset.group) drawKeys(event.target.dataset.group);
+});
+keys.addEventListener('click', event => {
+  if (event.target.matches('button')) enterKana(event.target.textContent);
+});
+byId('erase').addEventListener('click', () => {
+  guess = guess.slice(0, -1);
+  setPhase('playing');
+  drawSlots();
+  prompt();
+});
+byId('reveal').addEventListener('click', () => finish(false));
+byId('next').addEventListener('click', () => nextQuestion());
+byId('retry').addEventListener('click', () => {
+  unavailable.clear();
+  if (words.length) nextQuestion();
+  else loadBank();
+});
+loadBank();

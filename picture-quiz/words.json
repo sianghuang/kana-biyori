@@ -1,0 +1,978 @@
+{
+  "artwork": {
+    "name": "OpenMoji",
+    "source": "https://openmoji.org/",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "words": [
+    {
+      "level": "N5",
+      "category": "交通",
+      "word": "飛行機",
+      "reading": "ひこうき",
+      "meaning": "飛機",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/2708.svg"
+    },
+    {
+      "level": "N5",
+      "category": "交通",
+      "word": "自転車",
+      "reading": "じてんしゃ",
+      "meaning": "自行車",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F6B2.svg"
+    },
+    {
+      "level": "N5",
+      "category": "交通",
+      "word": "バス",
+      "reading": "ばす",
+      "meaning": "公車",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F68C.svg"
+    },
+    {
+      "level": "N5",
+      "category": "交通",
+      "word": "タクシー",
+      "reading": "たくしー",
+      "meaning": "計程車",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F695.svg"
+    },
+    {
+      "level": "N5",
+      "category": "動物",
+      "word": "猫",
+      "reading": "ねこ",
+      "meaning": "貓",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F408.svg"
+    },
+    {
+      "level": "N5",
+      "category": "動物",
+      "word": "犬",
+      "reading": "いぬ",
+      "meaning": "狗",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F415.svg"
+    },
+    {
+      "level": "N5",
+      "category": "動物",
+      "word": "魚",
+      "reading": "さかな",
+      "meaning": "魚",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F41F.svg"
+    },
+    {
+      "level": "N5",
+      "category": "動物",
+      "word": "鳥",
+      "reading": "とり",
+      "meaning": "鳥",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F426.svg"
+    },
+    {
+      "level": "N5",
+      "category": "動物",
+      "word": "牛",
+      "reading": "うし",
+      "meaning": "牛",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F404.svg"
+    },
+    {
+      "level": "N5",
+      "category": "地點",
+      "word": "家",
+      "reading": "いえ",
+      "meaning": "房子",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F3E0.svg"
+    },
+    {
+      "level": "N5",
+      "category": "地點",
+      "word": "学校",
+      "reading": "がっこう",
+      "meaning": "學校",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F3EB.svg"
+    },
+    {
+      "level": "N5",
+      "category": "地點",
+      "word": "病院",
+      "reading": "びょういん",
+      "meaning": "醫院",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F3E5.svg"
+    },
+    {
+      "level": "N5",
+      "category": "地點",
+      "word": "銀行",
+      "reading": "ぎんこう",
+      "meaning": "銀行",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F3E6.svg"
+    },
+    {
+      "level": "N5",
+      "category": "地點",
+      "word": "山",
+      "reading": "やま",
+      "meaning": "山",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/26F0.svg"
+    },
+    {
+      "level": "N5",
+      "category": "日用品",
+      "word": "傘",
+      "reading": "かさ",
+      "meaning": "雨傘",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/2602.svg"
+    },
+    {
+      "level": "N5",
+      "category": "日用品",
+      "word": "鉛筆",
+      "reading": "えんぴつ",
+      "meaning": "鉛筆",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/270F.svg"
+    },
+    {
+      "level": "N5",
+      "category": "日用品",
+      "word": "本",
+      "reading": "ほん",
+      "meaning": "書",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F4D5.svg"
+    },
+    {
+      "level": "N5",
+      "category": "日用品",
+      "word": "眼鏡",
+      "reading": "めがね",
+      "meaning": "眼鏡",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F453.svg"
+    },
+    {
+      "level": "N5",
+      "category": "日用品",
+      "word": "靴下",
+      "reading": "くつした",
+      "meaning": "襪子",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F9E6.svg"
+    },
+    {
+      "level": "N5",
+      "category": "日用品",
+      "word": "新聞",
+      "reading": "しんぶん",
+      "meaning": "報紙",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F4F0.svg"
+    },
+    {
+      "level": "N5",
+      "category": "日用品",
+      "word": "時計",
+      "reading": "とけい",
+      "meaning": "時鐘",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F552.svg"
+    },
+    {
+      "level": "N5",
+      "category": "日用品",
+      "word": "椅子",
+      "reading": "いす",
+      "meaning": "椅子",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1FA91.svg"
+    },
+    {
+      "level": "N5",
+      "category": "日用品",
+      "word": "箸",
+      "reading": "はし",
+      "meaning": "筷子",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F962.svg"
+    },
+    {
+      "level": "N5",
+      "category": "日用品",
+      "word": "スプーン",
+      "reading": "すぷーん",
+      "meaning": "湯匙",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F944.svg"
+    },
+    {
+      "level": "N5",
+      "category": "日用品",
+      "word": "ネクタイ",
+      "reading": "ねくたい",
+      "meaning": "領帶",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F454.svg"
+    },
+    {
+      "level": "N5",
+      "category": "日用品",
+      "word": "プレゼント",
+      "reading": "ぷれぜんと",
+      "meaning": "禮物",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F381.svg"
+    },
+    {
+      "level": "N5",
+      "category": "自然",
+      "word": "雲",
+      "reading": "くも",
+      "meaning": "雲",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/2601.svg"
+    },
+    {
+      "level": "N5",
+      "category": "自然",
+      "word": "星",
+      "reading": "ほし",
+      "meaning": "星星",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/2B50.svg"
+    },
+    {
+      "level": "N5",
+      "category": "自然",
+      "word": "月",
+      "reading": "つき",
+      "meaning": "月亮",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F319.svg"
+    },
+    {
+      "level": "N5",
+      "category": "身體",
+      "word": "足",
+      "reading": "あし",
+      "meaning": "腳",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F9B6.svg"
+    },
+    {
+      "level": "N5",
+      "category": "身體",
+      "word": "顔",
+      "reading": "かお",
+      "meaning": "臉",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F642.svg"
+    },
+    {
+      "level": "N5",
+      "category": "身體",
+      "word": "耳",
+      "reading": "みみ",
+      "meaning": "耳朵",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F442.svg"
+    },
+    {
+      "level": "N5",
+      "category": "身體",
+      "word": "目",
+      "reading": "め",
+      "meaning": "眼睛",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F441.svg"
+    },
+    {
+      "level": "N5",
+      "category": "身體",
+      "word": "鼻",
+      "reading": "はな",
+      "meaning": "鼻子",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F443.svg"
+    },
+    {
+      "level": "N5",
+      "category": "身體",
+      "word": "口",
+      "reading": "くち",
+      "meaning": "嘴巴",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F444.svg"
+    },
+    {
+      "level": "N5",
+      "category": "身體",
+      "word": "手",
+      "reading": "て",
+      "meaning": "手",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/270B.svg"
+    },
+    {
+      "level": "N5",
+      "category": "身體",
+      "word": "歯",
+      "reading": "は",
+      "meaning": "牙齒",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F9B7.svg"
+    },
+    {
+      "level": "N5",
+      "category": "運動",
+      "word": "テニス",
+      "reading": "てにす",
+      "meaning": "網球",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F3BE.svg"
+    },
+    {
+      "level": "N5",
+      "category": "食物",
+      "word": "寿司",
+      "reading": "すし",
+      "meaning": "壽司",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F363.svg"
+    },
+    {
+      "level": "N5",
+      "category": "食物",
+      "word": "西瓜",
+      "reading": "すいか",
+      "meaning": "西瓜",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F349.svg"
+    },
+    {
+      "level": "N5",
+      "category": "食物",
+      "word": "りんご",
+      "reading": "りんご",
+      "meaning": "蘋果",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F34E.svg"
+    },
+    {
+      "level": "N5",
+      "category": "食物",
+      "word": "バナナ",
+      "reading": "ばなな",
+      "meaning": "香蕉",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F34C.svg"
+    },
+    {
+      "level": "N5",
+      "category": "食物",
+      "word": "パン",
+      "reading": "ぱん",
+      "meaning": "麵包",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F35E.svg"
+    },
+    {
+      "level": "N5",
+      "category": "食物",
+      "word": "卵",
+      "reading": "たまご",
+      "meaning": "蛋",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F95A.svg"
+    },
+    {
+      "level": "N5",
+      "category": "食物",
+      "word": "お弁当",
+      "reading": "おべんとう",
+      "meaning": "便當",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F371.svg"
+    },
+    {
+      "level": "N5",
+      "category": "食物",
+      "word": "お茶",
+      "reading": "おちゃ",
+      "meaning": "茶",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F375.svg"
+    },
+    {
+      "level": "N5",
+      "category": "食物",
+      "word": "コーヒー",
+      "reading": "こーひー",
+      "meaning": "咖啡",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/2615.svg"
+    },
+    {
+      "level": "N5",
+      "category": "食物",
+      "word": "カレー",
+      "reading": "かれー",
+      "meaning": "咖哩飯",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F35B.svg"
+    },
+    {
+      "level": "N5",
+      "category": "食物",
+      "word": "牛乳",
+      "reading": "ぎゅうにゅう",
+      "meaning": "牛奶",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F95B.svg"
+    },
+    {
+      "level": "N5",
+      "category": "食物",
+      "word": "飴",
+      "reading": "あめ",
+      "meaning": "糖果",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F36C.svg"
+    },
+    {
+      "level": "N5",
+      "category": "食物",
+      "word": "サラダ",
+      "reading": "さらだ",
+      "meaning": "沙拉",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F957.svg"
+    },
+    {
+      "level": "N5",
+      "category": "食物",
+      "word": "ケーキ",
+      "reading": "けーき",
+      "meaning": "蛋糕",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F370.svg"
+    },
+    {
+      "level": "N5",
+      "category": "食物",
+      "word": "チーズ",
+      "reading": "ちーず",
+      "meaning": "起司",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F9C0.svg"
+    },
+    {
+      "level": "N4",
+      "category": "交通",
+      "word": "汽車",
+      "reading": "きしゃ",
+      "meaning": "蒸汽火車",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F682.svg"
+    },
+    {
+      "level": "N4",
+      "category": "交通",
+      "word": "オートバイ",
+      "reading": "おーとばい",
+      "meaning": "摩托車",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F3CD.svg"
+    },
+    {
+      "level": "N4",
+      "category": "交通",
+      "word": "トラック",
+      "reading": "とらっく",
+      "meaning": "貨車",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F69A.svg"
+    },
+    {
+      "level": "N4",
+      "category": "交通",
+      "word": "信号",
+      "reading": "しんごう",
+      "meaning": "交通號誌",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F6A6.svg"
+    },
+    {
+      "level": "N4",
+      "category": "人物",
+      "word": "赤ちゃん",
+      "reading": "あかちゃん",
+      "meaning": "嬰兒",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F476.svg"
+    },
+    {
+      "level": "N4",
+      "category": "動物",
+      "word": "馬",
+      "reading": "うま",
+      "meaning": "馬",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F40E.svg"
+    },
+    {
+      "level": "N4",
+      "category": "地點",
+      "word": "神社",
+      "reading": "じんじゃ",
+      "meaning": "神社",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/26E9.svg"
+    },
+    {
+      "level": "N4",
+      "category": "地點",
+      "word": "教会",
+      "reading": "きょうかい",
+      "meaning": "教堂",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/26EA.svg"
+    },
+    {
+      "level": "N4",
+      "category": "地點",
+      "word": "工場",
+      "reading": "こうじょう",
+      "meaning": "工廠",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F3ED.svg"
+    },
+    {
+      "level": "N4",
+      "category": "地點",
+      "word": "ガソリンスタンド",
+      "reading": "がそりんすたんど",
+      "meaning": "加油站",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/26FD.svg"
+    },
+    {
+      "level": "N4",
+      "category": "地點",
+      "word": "駐車場",
+      "reading": "ちゅうしゃじょう",
+      "meaning": "停車場",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F17F.svg"
+    },
+    {
+      "level": "N4",
+      "category": "日用品",
+      "word": "鍵",
+      "reading": "かぎ",
+      "meaning": "鑰匙",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F511.svg"
+    },
+    {
+      "level": "N4",
+      "category": "日用品",
+      "word": "鏡",
+      "reading": "かがみ",
+      "meaning": "鏡子",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1FA9E.svg"
+    },
+    {
+      "level": "N4",
+      "category": "日用品",
+      "word": "指輪",
+      "reading": "ゆびわ",
+      "meaning": "戒指",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F48D.svg"
+    },
+    {
+      "level": "N4",
+      "category": "日用品",
+      "word": "手袋",
+      "reading": "てぶくろ",
+      "meaning": "手套",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F9E4.svg"
+    },
+    {
+      "level": "N4",
+      "category": "日用品",
+      "word": "着物",
+      "reading": "きもの",
+      "meaning": "和服",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F458.svg"
+    },
+    {
+      "level": "N4",
+      "category": "日用品",
+      "word": "糸",
+      "reading": "いと",
+      "meaning": "線",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F9F5.svg"
+    },
+    {
+      "level": "N4",
+      "category": "日用品",
+      "word": "スーツケース",
+      "reading": "すーつけーす",
+      "meaning": "旅行箱",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F9F3.svg"
+    },
+    {
+      "level": "N4",
+      "category": "日用品",
+      "word": "サンダル",
+      "reading": "さんだる",
+      "meaning": "涼鞋",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F461.svg"
+    },
+    {
+      "level": "N4",
+      "category": "日用品",
+      "word": "ベル",
+      "reading": "べる",
+      "meaning": "鈴鐺",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F514.svg"
+    },
+    {
+      "level": "N4",
+      "category": "日用品",
+      "word": "人形",
+      "reading": "にんぎょう",
+      "meaning": "人偶",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F38E.svg"
+    },
+    {
+      "level": "N4",
+      "category": "日用品",
+      "word": "パソコン",
+      "reading": "ぱそこん",
+      "meaning": "個人電腦",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F4BB.svg"
+    },
+    {
+      "level": "N4",
+      "category": "自然",
+      "word": "火",
+      "reading": "ひ",
+      "meaning": "火",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F525.svg"
+    },
+    {
+      "level": "N4",
+      "category": "自然",
+      "word": "葉",
+      "reading": "は",
+      "meaning": "葉子",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F343.svg"
+    },
+    {
+      "level": "N4",
+      "category": "自然",
+      "word": "石",
+      "reading": "いし",
+      "meaning": "石頭",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1FAA8.svg"
+    },
+    {
+      "level": "N4",
+      "category": "自然",
+      "word": "島",
+      "reading": "しま",
+      "meaning": "島嶼",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F3DD.svg"
+    },
+    {
+      "level": "N4",
+      "category": "身體",
+      "word": "血",
+      "reading": "ち",
+      "meaning": "血液",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1FA78.svg"
+    },
+    {
+      "level": "N4",
+      "category": "運動",
+      "word": "水泳",
+      "reading": "すいえい",
+      "meaning": "游泳",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F3CA.svg"
+    },
+    {
+      "level": "N4",
+      "category": "醫療",
+      "word": "注射",
+      "reading": "ちゅうしゃ",
+      "meaning": "打針",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F489.svg"
+    },
+    {
+      "level": "N4",
+      "category": "食物",
+      "word": "ぶどう",
+      "reading": "ぶどう",
+      "meaning": "葡萄",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F347.svg"
+    },
+    {
+      "level": "N4",
+      "category": "食物",
+      "word": "サンドイッチ",
+      "reading": "さんどいっち",
+      "meaning": "三明治",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F96A.svg"
+    },
+    {
+      "level": "N4",
+      "category": "食物",
+      "word": "ワイン",
+      "reading": "わいん",
+      "meaning": "葡萄酒",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F377.svg"
+    },
+    {
+      "level": "N3",
+      "category": "交通",
+      "word": "ロケット",
+      "reading": "ろけっと",
+      "meaning": "火箭",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F680.svg"
+    },
+    {
+      "level": "N3",
+      "category": "交通",
+      "word": "ヨット",
+      "reading": "よっと",
+      "meaning": "帆船",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/26F5.svg"
+    },
+    {
+      "level": "N3",
+      "category": "動作",
+      "word": "握手",
+      "reading": "あくしゅ",
+      "meaning": "握手",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F91D.svg"
+    },
+    {
+      "level": "N3",
+      "category": "動作",
+      "word": "拍手",
+      "reading": "はくしゅ",
+      "meaning": "拍手",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F44F.svg"
+    },
+    {
+      "level": "N3",
+      "category": "動物",
+      "word": "猿",
+      "reading": "さる",
+      "meaning": "猴子",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F412.svg"
+    },
+    {
+      "level": "N3",
+      "category": "動物",
+      "word": "虎",
+      "reading": "とら",
+      "meaning": "老虎",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F405.svg"
+    },
+    {
+      "level": "N3",
+      "category": "動物",
+      "word": "象",
+      "reading": "ぞう",
+      "meaning": "大象",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F418.svg"
+    },
+    {
+      "level": "N3",
+      "category": "動物",
+      "word": "兎",
+      "reading": "うさぎ",
+      "meaning": "兔子",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F407.svg"
+    },
+    {
+      "level": "N3",
+      "category": "動物",
+      "word": "鼠",
+      "reading": "ねずみ",
+      "meaning": "老鼠",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F401.svg"
+    },
+    {
+      "level": "N3",
+      "category": "動物",
+      "word": "蚊",
+      "reading": "か",
+      "meaning": "蚊子",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F99F.svg"
+    },
+    {
+      "level": "N3",
+      "category": "地點",
+      "word": "城",
+      "reading": "しろ",
+      "meaning": "城堡",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F3EF.svg"
+    },
+    {
+      "level": "N3",
+      "category": "地點",
+      "word": "墓",
+      "reading": "はか",
+      "meaning": "墳墓",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1FAA6.svg"
+    },
+    {
+      "level": "N3",
+      "category": "物品",
+      "word": "鎖",
+      "reading": "くさり",
+      "meaning": "鎖鏈",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/26D3.svg"
+    },
+    {
+      "level": "N3",
+      "category": "物品",
+      "word": "宝石",
+      "reading": "ほうせき",
+      "meaning": "寶石",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F48E.svg"
+    },
+    {
+      "level": "N3",
+      "category": "物品",
+      "word": "硬貨",
+      "reading": "こうか",
+      "meaning": "硬幣",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1FA99.svg"
+    },
+    {
+      "level": "N3",
+      "category": "物品",
+      "word": "小包",
+      "reading": "こづつみ",
+      "meaning": "包裹",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F4E6.svg"
+    },
+    {
+      "level": "N3",
+      "category": "物品",
+      "word": "針",
+      "reading": "はり",
+      "meaning": "縫衣針",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1FAA1.svg"
+    },
+    {
+      "level": "N3",
+      "category": "物品",
+      "word": "はさみ",
+      "reading": "はさみ",
+      "meaning": "剪刀",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/2702.svg"
+    },
+    {
+      "level": "N3",
+      "category": "物品",
+      "word": "籠",
+      "reading": "かご",
+      "meaning": "籃子",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F9FA.svg"
+    },
+    {
+      "level": "N3",
+      "category": "物品",
+      "word": "テント",
+      "reading": "てんと",
+      "meaning": "帳篷",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/26FA.svg"
+    },
+    {
+      "level": "N3",
+      "category": "物品",
+      "word": "マイク",
+      "reading": "まいく",
+      "meaning": "麥克風",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F3A4.svg"
+    },
+    {
+      "level": "N3",
+      "category": "物品",
+      "word": "バイオリン",
+      "reading": "ばいおりん",
+      "meaning": "小提琴",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F3BB.svg"
+    },
+    {
+      "level": "N3",
+      "category": "自然",
+      "word": "雷",
+      "reading": "かみなり",
+      "meaning": "雷電",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F329.svg"
+    },
+    {
+      "level": "N3",
+      "category": "自然",
+      "word": "波",
+      "reading": "なみ",
+      "meaning": "海浪",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F30A.svg"
+    },
+    {
+      "level": "N3",
+      "category": "自然",
+      "word": "氷",
+      "reading": "こおり",
+      "meaning": "冰塊",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F9CA.svg"
+    },
+    {
+      "level": "N3",
+      "category": "自然",
+      "word": "地球",
+      "reading": "ちきゅう",
+      "meaning": "地球",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F30F.svg"
+    },
+    {
+      "level": "N3",
+      "category": "自然",
+      "word": "砂漠",
+      "reading": "さばく",
+      "meaning": "沙漠",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F3DC.svg"
+    },
+    {
+      "level": "N3",
+      "category": "自然",
+      "word": "桜",
+      "reading": "さくら",
+      "meaning": "櫻花",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F338.svg"
+    },
+    {
+      "level": "N3",
+      "category": "自然",
+      "word": "羽根",
+      "reading": "はね",
+      "meaning": "羽毛",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1FAB6.svg"
+    },
+    {
+      "level": "N3",
+      "category": "自然",
+      "word": "泡",
+      "reading": "あわ",
+      "meaning": "泡泡",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1FAE7.svg"
+    },
+    {
+      "level": "N3",
+      "category": "身體",
+      "word": "脳",
+      "reading": "のう",
+      "meaning": "腦",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F9E0.svg"
+    },
+    {
+      "level": "N3",
+      "category": "身體",
+      "word": "心臓",
+      "reading": "しんぞう",
+      "meaning": "心臟",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1FAC0.svg"
+    },
+    {
+      "level": "N3",
+      "category": "身體",
+      "word": "肺",
+      "reading": "はい",
+      "meaning": "肺",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1FAC1.svg"
+    },
+    {
+      "level": "N3",
+      "category": "身體",
+      "word": "骨",
+      "reading": "ほね",
+      "meaning": "骨頭",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F9B4.svg"
+    },
+    {
+      "level": "N3",
+      "category": "身體",
+      "word": "舌",
+      "reading": "した",
+      "meaning": "舌頭",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F445.svg"
+    },
+    {
+      "level": "N3",
+      "category": "食物",
+      "word": "アイスクリーム",
+      "reading": "あいすくりーむ",
+      "meaning": "冰淇淋",
+      "imageUrl": "https://cdn.jsdelivr.net/npm/openmoji@17.0.0/color/svg/1F368.svg"
+    }
+  ]
+}
