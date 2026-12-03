@@ -28,7 +28,7 @@ function setPhase(value) {
   const guessing = value === 'playing' || value === 'wrong';
   const finished = value === 'correct' || value === 'revealed';
   keyboard.hidden = !guessing;
-  byId('listen').hidden = value === 'loading' || value === 'error';
+  byId('listen').hidden = !guessing;
   byId('reveal').hidden = !guessing;
   byId('next').hidden = !finished;
   byId('answer').hidden = !finished;
