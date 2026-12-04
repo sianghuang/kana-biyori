@@ -15,7 +15,7 @@ const layouts = {
 
 // Each row lists tap, left, up, right, down in that order.
 const flickRows = ['あいうえお', 'かきくけこ', 'さしすせそ', 'たちつてと', 'なにぬねの',
-  'はひふへほ', 'まみむめも', 'や ゆ よ', 'らりるれろ', null, 'わをんー', 'ー'];
+  'はひふへほ', 'まみむめも', 'や ゆ よ', 'らりるれろ', null, 'わをんー'];
 const variants = ['あぁ', 'いぃ', 'うぅゔ', 'えぇ', 'おぉ', 'やゃ', 'ゆゅ', 'よょ', 'わゎ',
   'かが', 'きぎ', 'くぐ', 'けげ', 'こご', 'さざ', 'しじ', 'すず', 'せぜ', 'そぞ',
   'ただ', 'ちぢ', 'つっづ', 'てで', 'とど', 'はばぱ', 'ひびぴ', 'ふぶぷ', 'へべぺ', 'ほぼぽ'];
@@ -79,6 +79,7 @@ function drawKeyboard() {
   for (const button of byId('scripts').children) {
     button.setAttribute('aria-pressed', String(button.dataset.script === script));
   }
+  byId('keypad').dataset.layout = byId('layout').value;
   keys.hidden = flick;
   byId('groups').hidden = flick;
   byId('flick-hint').hidden = !flick;
@@ -150,7 +151,7 @@ function changeLastKana() {
   if (!cycle) return;
   const next = cycle[(cycle.indexOf(base) + 1) % cycle.length];
   guess = guess.slice(0, -1) + keyLabel(next, base === last ? 'hiragana' : 'katakana');
-  checkGuess();
+  updateGuess();
 }
 
 function drawSlots() {
@@ -162,9 +163,14 @@ function drawSlots() {
   });
   byId('slots').replaceChildren(...slots);
   byId('erase').disabled = !guess.length;
+  byId('submit').disabled = guess.length !== current.reading.length;
 }
 
 function prompt() {
+  if (guess.length === current.reading.length) {
+    message.textContent = '已輸入 ' + guess + '，按「送出」對答案。';
+    return;
+  }
   message.textContent = guess
     ? '已輸入 ' + guess + '（' + guess.length + '／' + current.reading.length + '）'
     : '用下方鍵盤填入 ' + current.reading.length + ' 個假名。';
@@ -202,25 +208,24 @@ function finish(correct) {
 function enterKana(kana) {
   if (phase !== 'playing' && phase !== 'wrong') return;
   if (phase === 'wrong') guess = '';
+  if (guess.length >= current.reading.length) return;
   guess += kana;
-  checkGuess();
+  updateGuess();
 }
 
-function checkGuess() {
+function updateGuess() {
+  setPhase('playing');
   drawSlots();
+  prompt();
+}
+
+function submitGuess() {
+  if ((phase !== 'playing' && phase !== 'wrong') || guess.length !== current.reading.length) return;
   if (asHiragana(guess) === asHiragana(current.reading)) {
     finish(true);
-  } else if (guess.length === current.reading.length) {
-    setPhase('wrong');
-    const typed = asHiragana(guess);
-    const expected = asHiragana(current.reading);
-    const canModify = !flickKeys.hidden && typed.slice(0, -1) === expected.slice(0, -1)
-      && variants.some(group => group.includes(typed.slice(-1)) && group.includes(expected.slice(-1)));
-    message.textContent = canModify ? '按「小・゛゜」變換最後一個假名。'
-      : '再試一次。可刪除修改，也可以直接按假名重新拼寫。';
   } else {
-    setPhase('playing');
-    prompt();
+    setPhase('wrong');
+    message.textContent = '再試一次。可刪除修改，也可以直接按假名重新拼寫。';
   }
 }
 
@@ -320,10 +325,9 @@ keys.addEventListener('click', event => {
 });
 byId('erase').addEventListener('click', () => {
   guess = guess.slice(0, -1);
-  setPhase('playing');
-  drawSlots();
-  prompt();
+  updateGuess();
 });
+byId('submit').addEventListener('click', submitGuess);
 byId('listen').addEventListener('click', speakWord);
 byId('reveal').addEventListener('click', () => finish(false));
 byId('next').addEventListener('click', () => nextQuestion());

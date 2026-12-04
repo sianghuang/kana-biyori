@@ -56,9 +56,8 @@ legend { color: var(--muted); font-size: .72rem; margin-bottom: 4px; }
 #keyboard { margin-top: 12px; padding: 14px; }
 .keyboard-top { gap: 5px; margin-bottom: 12px; }
 .switches { gap: 2px; padding: 3px; background: #eeede6; border-radius: 9px; }
-.switches button, #erase { border: none; padding: 6px 10px; font-size: .82rem; font-weight: 650; background: transparent; border-radius: 7px; }
+.switches button { border: none; padding: 6px 10px; font-size: .82rem; font-weight: 650; background: transparent; border-radius: 7px; }
 .switches [aria-pressed="true"] { color: var(--accent); background: var(--paper); box-shadow: 0 1px 3px #0002; }
-#erase { color: var(--muted); }
 #keys { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
 #keys button { min-height: 38px; padding: 2px 0; background: #f8f7f0; border: 1px solid #e3e1d7; border-radius: 6px; font-size: 1.17rem; }
 #keys button:active { background: #f3e1d4; }
@@ -74,7 +73,7 @@ footer a { color: inherit; }
   #keyboard { padding: 10px 6px; }
   #keys { gap: 3px; }
   #keys button { min-height: 36px; }
-  .switches button, #erase { padding: 6px; }
+  .switches button { padding: 6px; }
   #levels span { padding: 5px 9px; }
 }
 #keys[data-group="voiced"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -82,8 +81,26 @@ footer a { color: inherit; }
 .keyboard-top { flex-wrap: wrap; }
 .layout-label, #flick-hint { color: var(--muted); font-size: .8rem; }
 .layout-label select { font: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: 7px; background: var(--paper); padding: 6px; }
-#erase { margin-left: auto; }
-#flick-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; max-width: 480px; margin: auto; }
+#keypad { display: grid; gap: 5px; }
+#keypad[data-layout="flick"] {
+  max-width: 520px;
+  margin: auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(48px, .8fr);
+  grid-template-rows: repeat(4, minmax(48px, 1fr));
+}
+#flick-keys {
+  grid-column: 1 / 4; grid-row: 1 / 5;
+  display: grid; gap: 5px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(4, 1fr);
+}
+#keypad > button { min-height: 44px; padding: 4px; border: 1px solid var(--line); border-radius: 8px; font-weight: 650; }
+#erase { color: var(--ink); background: #eeede6; font-size: 1.3rem; }
+#submit { color: white; background: var(--ink); }
+#keypad[data-layout="flick"] #erase { grid-column: 4; grid-row: 1; }
+#keypad[data-layout="flick"] #submit { grid-column: 4; grid-row: 3 / 5; }
+#keypad[data-layout="table"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#keys { grid-column: 1 / -1; }
 #flick-keys button { min-height: 48px; border: 1px solid var(--line); border-radius: 8px; background: #f8f7f0; padding: 3px 0; touch-action: none; user-select: none; -webkit-user-select: none; }
 #flick-keys b, #flick-keys small { display: block; }
 #flick-keys b { font-size: 1.2rem; }
