@@ -20,6 +20,9 @@ const variants = ['あぁ', 'いぃ', 'うぅゔ', 'えぇ', 'おぉ', 'やゃ',
   'かが', 'きぎ', 'くぐ', 'けげ', 'こご', 'さざ', 'しじ', 'すず', 'せぜ', 'そぞ',
   'ただ', 'ちぢ', 'つっづ', 'てで', 'とど', 'はばぱ', 'ひびぴ', 'ふぶぷ', 'へべぺ', 'ほぼぽ'];
 const flickKeys = byId('flick-keys');
+// Flick keys commit on pointerup. Suppress the follow-up native tap gesture so
+// a fast tap on the next control is not grouped with the preceding flick.
+flickKeys.addEventListener('touchstart', event => event.preventDefault(), { passive: false });
 let script = 'hiragana';
 
 function asHiragana(text) {
@@ -88,9 +91,11 @@ function drawKeyboard() {
   for (const row of flickRows) {
     const button = document.createElement('button');
     if (row === null) {
-      button.textContent = '小・゛゜';
+      const label = document.createElement('b');
+      label.textContent = '小・゛゜';
+      button.append(label);
       button.setAttribute('aria-label', '切換上一字的小字、濁音或半濁音');
-      button.addEventListener('click', changeLastKana);
+      bindFlick(button, label, ['小・゛゜'], changeLastKana);
     } else {
       const label = document.createElement('b');
       const hint = document.createElement('small');
@@ -104,7 +109,7 @@ function drawKeyboard() {
   }
 }
 
-function bindFlick(button, label, row) {
+function bindFlick(button, label, row, activate = enterKana) {
   let start;
   function choice(event) {
     const dx = event.clientX - start.x;
@@ -126,14 +131,14 @@ function bindFlick(button, label, row) {
     const kana = choice(event);
     start = null;
     label.textContent = keyLabel(row[0]);
-    if (kana) enterKana(keyLabel(kana));
+    if (kana) activate(keyLabel(kana));
   });
   button.addEventListener('lostpointercapture', () => {
     start = null;
     label.textContent = keyLabel(row[0]);
   });
   button.addEventListener('click', event => {
-    if (event.detail === 0) enterKana(keyLabel(row[0]));
+    if (event.detail === 0) activate(keyLabel(row[0]));
   });
 }
 
