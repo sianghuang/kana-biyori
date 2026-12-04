@@ -9,9 +9,26 @@ const keys = byId('keys');
 const message = byId('message');
 const layouts = {
   basic: ['あかさたなはまやらわ', 'いきしちにひみ　り　', 'うくすつぬふむゆる　', 'えけせてねへめ　れ　', 'おこそとのほもよろを', 'んー'],
-  voiced: ['がざだばぱ', 'ぎじぢびぴ', 'ぐずづぶぷ', 'げぜでべぺ', 'ごぞどぼぽ'],
+  voiced: ['がざだばぱ', 'ぎじぢびぴ', 'ぐずづぶぷ', 'げぜでべぺ', 'ごぞどぼぽ', 'ゔ'],
   small: ['ゃゅょっぁぃぅぇぉゎ']
 };
+
+// Each row lists tap, left, up, right, down in that order.
+const flickRows = ['あいうえお', 'かきくけこ', 'さしすせそ', 'たちつてと', 'なにぬねの',
+  'はひふへほ', 'まみむめも', 'や ゆ よ', 'らりるれろ', null, 'わをんー', 'ー'];
+const variants = ['あぁ', 'いぃ', 'うぅゔ', 'えぇ', 'おぉ', 'やゃ', 'ゆゅ', 'よょ', 'わゎ',
+  'かが', 'きぎ', 'くぐ', 'けげ', 'こご', 'さざ', 'しじ', 'すず', 'せぜ', 'そぞ',
+  'ただ', 'ちぢ', 'つっづ', 'てで', 'とど', 'はばぱ', 'ひびぴ', 'ふぶぷ', 'へべぺ', 'ほぼぽ'];
+const flickKeys = byId('flick-keys');
+let script = 'hiragana';
+
+function asHiragana(text) {
+  return text.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+}
+
+function keyLabel(text, targetScript = script) {
+  return targetScript === 'hiragana' ? text : text.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
+}
 
 let words = [];
 let current = null;
@@ -48,10 +65,87 @@ function drawKeys(group) {
         continue;
       }
       const button = document.createElement('button');
-      button.textContent = kana;
+      button.textContent = keyLabel(kana);
       keys.append(button);
     }
   }
+}
+
+function drawKeyboard() {
+  const flick = byId('layout').value === 'flick';
+  for (const button of byId('scripts').children) {
+    button.setAttribute('aria-pressed', String(button.dataset.script === script));
+  }
+  keys.hidden = flick;
+  byId('groups').hidden = flick;
+  byId('flick-hint').hidden = !flick;
+  flickKeys.hidden = !flick;
+  if (!flick) {
+    drawKeys(keys.dataset.group || 'basic');
+    return;
+  }
+  flickKeys.replaceChildren();
+  for (const row of flickRows) {
+    const button = document.createElement('button');
+    if (row === null) {
+      button.textContent = '小・゛゜';
+      button.setAttribute('aria-label', '切換上一字的小字、濁音或半濁音');
+      button.addEventListener('click', changeLastKana);
+    } else {
+      const label = document.createElement('b');
+      const hint = document.createElement('small');
+      label.textContent = keyLabel(row[0]);
+      hint.textContent = Array.from(row.slice(1), (c, i) =>
+        c === ' ' ? '' : '←↑→↓'[i] + keyLabel(c)).filter(Boolean).join(' ');
+      button.append(label, hint);
+      bindFlick(button, label, row);
+    }
+    flickKeys.append(button);
+  }
+}
+
+function bindFlick(button, label, row) {
+  let start;
+  function choice(event) {
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 12) return row[0];
+    const index = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 4);
+    return (row[index] || '').trim();
+  }
+  button.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    button.setPointerCapture(event.pointerId);
+  });
+  button.addEventListener('pointermove', event => {
+    if (start?.id === event.pointerId) label.textContent = keyLabel(choice(event)) || '·';
+  });
+  button.addEventListener('pointerup', event => {
+    if (start?.id !== event.pointerId) return;
+    const kana = choice(event);
+    start = null;
+    label.textContent = keyLabel(row[0]);
+    if (kana) enterKana(keyLabel(kana));
+  });
+  button.addEventListener('lostpointercapture', () => {
+    start = null;
+    label.textContent = keyLabel(row[0]);
+  });
+  button.addEventListener('click', event => {
+    if (event.detail === 0) enterKana(keyLabel(row[0]));
+  });
+}
+
+function changeLastKana() {
+  if (!guess || (phase !== 'playing' && phase !== 'wrong')) return;
+  const last = guess.slice(-1);
+  const base = asHiragana(last);
+  const cycle = variants.find(group => group.includes(base));
+  if (!cycle) return;
+  const next = cycle[(cycle.indexOf(base) + 1) % cycle.length];
+  guess = guess.slice(0, -1) + keyLabel(next, base === last ? 'hiragana' : 'katakana');
+  checkGuess();
 }
 
 function drawSlots() {
@@ -68,7 +162,7 @@ function drawSlots() {
 function prompt() {
   message.textContent = guess
     ? '已輸入 ' + guess + '（' + guess.length + '／' + current.reading.length + '）'
-    : '用下方鍵盤填入 ' + current.reading.length + ' 個平假名。';
+    : '用下方鍵盤填入 ' + current.reading.length + ' 個假名。';
 }
 
 function voicePreference() {
@@ -90,7 +184,7 @@ function speakWord() {
 
 function finish(correct) {
   if (phase !== 'playing' && phase !== 'wrong') return;
-  guess = current.reading;
+  if (!correct) guess = /^[ァ-ヶー]+$/u.test(current.word) ? current.word : current.reading;
   drawSlots();
   setPhase(correct ? 'correct' : 'revealed');
   message.textContent = correct ? '答對了！' : '這題的答案';
@@ -104,12 +198,21 @@ function enterKana(kana) {
   if (phase !== 'playing' && phase !== 'wrong') return;
   if (phase === 'wrong') guess = '';
   guess += kana;
+  checkGuess();
+}
+
+function checkGuess() {
   drawSlots();
-  if (guess === current.reading) {
+  if (asHiragana(guess) === asHiragana(current.reading)) {
     finish(true);
   } else if (guess.length === current.reading.length) {
     setPhase('wrong');
-    message.textContent = '再試一次。可刪除修改，也可以直接按假名重新拼寫。';
+    const typed = asHiragana(guess);
+    const expected = asHiragana(current.reading);
+    const canModify = !flickKeys.hidden && typed.slice(0, -1) === expected.slice(0, -1)
+      && variants.some(group => group.includes(typed.slice(-1)) && group.includes(expected.slice(-1)));
+    message.textContent = canModify ? '按「小・゛゜」變換最後一個假名。'
+      : '再試一次。可刪除修改，也可以直接按假名重新拼寫。';
   } else {
     setPhase('playing');
     prompt();
@@ -160,7 +263,9 @@ function nextQuestion(failures = 0) {
     image.hidden = false;
     setPhase('playing');
     drawSlots();
-    drawKeys('basic');
+    script = /^[ァ-ヶー]+$/u.test(word.word) ? 'katakana' : 'hiragana';
+    keys.dataset.group = 'basic';
+    drawKeyboard();
     prompt();
   };
   function skipImage() {
@@ -196,6 +301,12 @@ levels.addEventListener('change', () => {
   const selected = levels.querySelectorAll(':checked');
   if (!Array.from(selected).some(input => input.value === current?.level)) nextQuestion();
 });
+byId('scripts').addEventListener('click', event => {
+  if (!event.target.dataset.script) return;
+  script = event.target.dataset.script;
+  drawKeyboard();
+});
+byId('layout').addEventListener('change', drawKeyboard);
 byId('groups').addEventListener('click', event => {
   if (event.target.dataset.group) drawKeys(event.target.dataset.group);
 });

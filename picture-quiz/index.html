@@ -40,14 +40,25 @@
     </section>
     <section id="keyboard" aria-label="五十音鍵盤" hidden>
       <div class="keyboard-top">
-        <div id="groups" role="group" aria-label="假名種類">
+        <div class="switches" id="scripts" role="group" aria-label="輸入字體">
+          <button data-script="hiragana" aria-pressed="true">あ 平假名</button>
+          <button data-script="katakana" aria-pressed="false">ア 片假名</button>
+        </div>
+        <label class="layout-label">鍵盤
+          <select id="layout"><option value="flick">十二鍵</option><option value="table">五十音表</option></select>
+        </label>
+      </div>
+      <div class="keyboard-top">
+        <small id="flick-hint">點按輸入中央字，往左、上、右、下滑選其他假名。</small>
+        <div id="groups" class="switches" role="group" aria-label="假名種類" hidden>
           <button data-group="basic" aria-pressed="true">清音</button>
           <button data-group="voiced" aria-pressed="false">濁音・半濁音</button>
           <button data-group="small" aria-pressed="false">小字</button>
         </div>
         <button id="erase" aria-label="刪除最後一個假名" disabled>⌫ 刪除</button>
       </div>
-      <div id="keys" lang="ja"></div>
+      <div id="keys" lang="ja" hidden></div>
+      <div id="flick-keys" lang="ja" aria-label="十二鍵假名鍵盤"></div>
     </section>
     <footer>
       插圖來自 <a href="https://openmoji.org/">OpenMoji</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）
