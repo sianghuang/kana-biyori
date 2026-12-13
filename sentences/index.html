@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="日文名句跟讀練習：精選 12 部經典名作、每部深耕 15 句共 180 句真實名台詞，附逐詞假名、羅馬拼音、繁體中文對照、語音朗讀、作品篩選、搜尋與收藏。">
+  <title>名句練習 · 日文整句跟讀｜かな日和</title>
+  <link rel="stylesheet" href="../site-nav.css?v=20261213b">
+  <link rel="stylesheet" href="./sentences.css?v=20261213c">
+  <script defer src="../site-nav.js?v=20261213e"></script>
+  <script defer src="./lines.js?v=20261213e"></script>
+  <script defer src="../japanese-speech.js?v=20261027f"></script>
+  <script defer src="./sentences.js?v=20261213c"></script>
+</head>
+<body>
+<header class="kn-header" data-site-nav data-page="sentences" data-base="..">
+  <div class="kn-header-inner">
+    <a href="../" class="kn-brand" aria-label="返回かな日和首頁">
+      <span class="kn-seal" lang="ja" aria-hidden="true">か</span>
+      <span class="kn-brand-text"><strong lang="ja">かな日和</strong><small>KANA BIYORI</small></span>
+    </a>
+    <div class="kn-right">
+      <div data-nav-mount></div>
+      <div data-nav-mobile-toggle></div>
+    </div>
+  </div>
+</header>
+<div class="shell">
+  <main>
+    <header class="hero">
+      <span class="eyebrow">SENTENCE PRACTICE · 日文名句跟讀</span>
+      <h1>把名句唸出口，<em>練出自然日文語感。</em></h1>
+      <p>精選 12 部日本經典作品，每部深耕 15 句真實且具語感深度的名台詞，附上逐詞假名、羅馬拼音與語音朗讀，從短句到長句紮實練出日文節奏。</p>
+      <div class="hero-foot"><span id="totalLines">180 句經典名句 · 12 部作品</span><span>點詞語聽發音 · 點整句跟讀</span></div>
+    </header>
+    <section class="toolbar" aria-label="名句搜尋與練習設定">
+      <div class="search-row">
+        <label class="search" for="searchInput">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="搜尋日文、假名、中文、作品、人物或羅馬拼音" aria-label="搜尋日文名句">
+        </label>
+        <button type="button" class="random-btn" id="randomBtn">↝ 抽一句</button>
+      </div>
+      <div class="filter-row">
+        <label class="series-filter" for="seriesSelect">
+          <span>作品</span>
+          <select id="seriesSelect" aria-label="依作品篩選名句"></select>
+        </label>
+        <div class="study-options" role="group" aria-label="顯示與收藏篩選">
+          <button type="button" id="favoriteToggle" aria-pressed="false">☆ 收藏</button>
+          <button type="button" id="readingToggle" aria-pressed="false">隱藏讀音</button>
+          <button type="button" id="meaningToggle" aria-pressed="false">隱藏中文</button>
+        </div>
+        <span id="resultCount" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+    <div id="featured" class="featured" hidden></div>
+    <div id="sections"></div>
+    <p class="study-note">本頁收錄之名句皆出自日本經典動畫／漫畫作品，僅供日語學習與跟讀練習使用，著作權歸原權利人所有。羅馬拼音與分詞讀音僅供學習參考，語音由瀏覽器提供，優先選用 Google 日文語音。</p>
+  </main>
+  <footer><span>かな日和 · 日文名句練習</span><a href="../">返回五十音練習</a></footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

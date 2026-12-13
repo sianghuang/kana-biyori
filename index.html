@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="50 音讀音練習：平假名、片假名、N5～N3 真實日文單字，純前端免費練習。">
   <title>かな日和 · 日文五十音練習</title>
-  
-  
+  <link rel="stylesheet" href="./site-nav.css?v=20261213b">
+  <script defer src="./site-nav.js?v=20261213e"></script>
   <style>
 :root {
   color-scheme: light;
@@ -27,10 +27,6 @@
   --accent-hover: #2d4a3b;
   --accent-soft: #f2f6f4;
   --accent-line: #9ab3a5;
-  /* 其他分區導覽識別色（僅用於底部導覽細條） */
-  --zone-kana: #3a5e4b;
-  --zone-sentence: #36516b;
-  --zone-song: #823e3f;
   --dark: #1a1a1a;
   --radius-sm: 2px;
   --radius: 4px;
@@ -61,66 +57,62 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
   padding: 0 40px;
 }
 
-/* Topbar：2px 粗墨線界定頁首結構區 */
-.topbar {
-  height: 76px;
+/* 五十音練習區標題列（含今日練習題數與操作說明） */
+.practice-header {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  border-bottom: 2px solid var(--line-heavy);
-}
-.brand {
-  display: flex;
-  align-items: center;
   gap: 12px;
-  text-decoration: none;
+  margin: 0 0 14px;
+}
+.practice-title {
+  margin: 0;
+  font-size: clamp(22px, 3.6vw, 27px);
+  font-weight: 760;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
   color: var(--ink);
 }
-.brand-seal {
-  height: 36px;
-  width: 36px;
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--accent);
-  border-radius: var(--radius-sm);
-  color: var(--accent);
-  background: var(--paper);
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1;
-}
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.brand-text strong {
-  font-weight: 750;
-  font-size: 17px;
-  letter-spacing: 2px;
-  color: var(--ink);
-}
-.brand-text small {
-  letter-spacing: 2.2px;
-  color: var(--sub);
-  font-size: 9px;
-  font-weight: 700;
-}
-.top-actions {
+.practice-meta {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex: none;
 }
 .today-quick {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
   font-size: 12px;
-  color: var(--ink-2);
-  font-weight: 700;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  padding: 6px 12px;
+  color: var(--accent);
+  font-weight: 750;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
   border-radius: var(--radius-sm);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+.help-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.help-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 .icon-button {
   border: 1px solid var(--line-strong);
@@ -943,57 +935,6 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
   margin: 12px 0 0;
 }
 
-/* 站內其他練習入口：純白底 + 1px 細灰框 + 3px 左側分區識別細線（克制用色） */
-.anime-practice-link,
-.music-practice-link {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 50px;
-  margin: -8px 0 0;
-  padding: 12px 16px;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--zone-color, var(--line-strong));
-  background: var(--paper);
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  color: var(--ink);
-  transition: background .15s, border-color .15s;
-}
-.anime-practice-link[data-zone="kana"] {
-  --zone-color: var(--zone-kana);
-  margin-top: 6px;
-}
-.anime-practice-link[data-zone="sentence"] { --zone-color: var(--zone-sentence); }
-.music-practice-link[data-zone="song"] { --zone-color: var(--zone-song); }
-.anime-practice-link:hover,
-.music-practice-link:hover {
-  background: var(--surface);
-  border-color: var(--line-strong);
-  border-left-color: var(--zone-color, var(--ink));
-}
-.anime-practice-kicker,
-.music-practice-kicker {
-  flex: none;
-  letter-spacing: .8px;
-  font-size: 10px;
-  font-weight: 750;
-  color: var(--zone-color, var(--sub));
-}
-.anime-practice-link strong,
-.music-practice-link strong {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink);
-  min-width: 0;
-}
-.anime-practice-arrow,
-.music-practice-arrow {
-  margin-left: auto;
-  font-size: 16px;
-  color: var(--zone-color, var(--sub));
-}
-
 /* Credits & Footer：1px 淺灰底線 */
 .credits-details {
   font-size: 11px;
@@ -1081,12 +1022,8 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
 
 @media (max-width: 750px) {
   .app-shell { padding: 0 16px; }
-  .topbar { height: 64px; }
-  .brand-seal { width: 32px; height: 32px; font-size: 19px; }
-  .brand-text strong { font-size: 16px; }
-  .brand-text small { font-size: 8px; }
-  .top-actions { gap: 8px; }
-  .today-quick { font-size: 11px; padding: 6px 10px; }
+  .practice-header { margin-bottom: 12px; }
+  .today-quick { font-size: 11.5px; padding: 0 10px; }
   .main-layout { padding: 18px 0 16px; gap: 14px; }
   .settings-bar { gap: 7px; margin-bottom: 12px; }
   .mode-btn { padding: 9px 5px; gap: 5px; font-size: 13.5px; }
@@ -1123,17 +1060,9 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
   .credits-details { margin: 10px auto 24px; }
 }
 
-@media (max-width: 500px) {
-  .anime-practice-link,
-  .music-practice-link {
-    gap: 8px;
-    padding: 11px 13px;
-    flex-wrap: wrap;
-  }
-  .anime-practice-kicker,
-  .music-practice-kicker { font-size: 9.5px; }
-  .anime-practice-link strong,
-  .music-practice-link strong { font-size: 12.5px; }
+@media (max-width: 420px) {
+  .help-button { width: 34px; padding: 0; }
+  .help-button span:last-child { display: none; }
 }
 
 @media (max-width: 380px) {
@@ -1155,20 +1084,29 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a href="#" class="brand" aria-label="かな日和 首頁">
-        <span class="brand-seal">か</span>
-        <span class="brand-text"><strong>かな日和</strong><small>KANA BIYORI</small></span>
+  <header class="kn-header" data-site-nav data-page="kana" data-base=".">
+    <div class="kn-header-inner">
+      <a href="./" class="kn-brand" aria-label="かな日和 首頁">
+        <span class="kn-seal" lang="ja" aria-hidden="true">か</span>
+        <span class="kn-brand-text"><strong lang="ja">かな日和</strong><small>KANA BIYORI</small></span>
       </a>
-      <div class="top-actions">
-        <span class="today-quick" id="todayQuick" aria-label="今日已練習題數">今日 0 題</span>
-        <button class="icon-button" id="helpBtn" title="操作說明" aria-label="操作說明">?</button>
+      <div class="kn-right">
+        <div data-nav-mount></div>
+        <div data-nav-mobile-toggle></div>
       </div>
-    </header>
+    </div>
+  </header>
+  <div class="app-shell">
 
     <main class="main-layout">
       <section class="practice-section">
+        <div class="practice-header">
+          <h1 class="practice-title">五十音練習</h1>
+          <div class="practice-meta">
+            <span class="today-quick" id="todayQuick" aria-label="今日已練習題數">今日 0 題</span>
+            <button type="button" class="help-button" id="helpBtn" title="操作說明" aria-label="操作說明"><span aria-hidden="true">?</span> <span>說明</span></button>
+          </div>
+        </div>
         <div class="settings-bar">
           <div class="mode-control" role="group" aria-label="假名練習模式">
             <button class="mode-btn active" data-mode="hiragana" aria-pressed="true">あ <span>平假名</span></button>
@@ -1266,31 +1204,6 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
           </section>
         </details>
       </aside>
-        <a class="anime-practice-link" data-zone="kana" href="./picture-quiz/">
-          <span class="anime-practice-kicker">N5 · N4 · N3</span>
-          <strong>看圖填假名</strong>
-          <span class="anime-practice-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="anime-practice-link" data-zone="sentence" href="./anime/" aria-label="前往進擊的巨人動漫整句練習">
-          <span class="anime-practice-kicker">ANIME · 台詞專區</span>
-          <strong>進擊的巨人 · 整句練習</strong>
-          <span class="anime-practice-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="music-practice-link" data-zone="song" href="./stay-with-me/" aria-label="前往松原美紀 Stay With Me 歌詞跟讀練習">
-          <span class="music-practice-kicker">MUSIC · 歌詞練習</span>
-          <strong>松原美紀 · Stay With Me</strong>
-          <span class="music-practice-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="music-practice-link" data-zone="song" href="./lemon/" aria-label="前往米津玄師 Lemon 日文學習">
-          <span class="music-practice-kicker">MUSIC · 日文學習</span>
-          <strong>米津玄師 · Lemon</strong>
-          <span class="music-practice-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="music-practice-link" data-zone="song" href="./butter-fly/" aria-label="前往和田光司 Butter-Fly 歌詞跟讀練習">
-          <span class="music-practice-kicker">MUSIC · 歌詞練習</span>
-          <strong>和田光司 · Butter-Fly</strong>
-          <span class="music-practice-arrow" aria-hidden="true">↗</span>
-        </a>
     </main>
     <details class="credits-details"><summary>詞庫來源與授權</summary><footer class="footer"><span>Made for daily Japanese practice · 純 JavaScript，無後端。</span><span>詞彙分級僅供參考 · 雙語資料來自 <a href="https://github.com/ringooai/open-vocabularies" target="_blank" rel="noopener noreferrer">Ringoo Open Vocabularies</a>（MIT），另含本站精選詞彙 · <a href="./THIRD_PARTY_LICENSES.md">授權資訊</a></span></footer></details>
   </div>
