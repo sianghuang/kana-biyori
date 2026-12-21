@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>五十音練習 · 手機版面測試</title>
+  <style>
+    body { margin: 16px; background: #f2f6f4; color: #1a1a1a; font: 14px system-ui; }
+    h1 { font-size: 18px; }
+    main { display: flex; flex-wrap: wrap; gap: 18px; }
+    figure { margin: 0; }
+    figcaption { font-weight: 700; color: #365b48; margin-bottom: 8px; }
+    .fail { color: #a22; }
+    iframe { border: 1px solid #aaa; background: white; display: block; }
+  </style>
+</head>
+<body>
+  <h1>五十音練習 · 手機版面測試</h1>
+  <main></main>
+  <script type="module">
+    // Load the deployed lesson in isolated frames without touching practice history.
+    const response = await fetch('../index.html');
+    if (!response.ok) throw Error(response.status);
+    const source = (await response.text()).replace('<head>', `<head>
+      <base href="../">
+      <script>Object.defineProperty(window, 'localStorage', {value: null})<\/script>`);
+    const sizes = [[402,690], [390,664], [375,600], [360,560], [320,520], [430,746]];
+    for (const [width,height] of sizes) {
+      const figure = document.createElement('figure');
+      const result = document.createElement('figcaption');
+      const frame = document.createElement('iframe');
+      frame.width = width;
+      frame.height = height;
+      frame.title = width + ' × ' + height;
+      result.textContent = frame.title;
+      frame.onload = async () => {
+        const doc = frame.contentDocument;
+        const get = id => doc.getElementById(id);
+        const rect = id => get(id).getBoundingClientRect();
+        const bounds = () => ['flashcard','playKana','nextBtn'].map(id => {
+          const {x,y,width,height} = rect(id);
+          return [x,y,width,height].join(',');
+        }).join('/');
+        await doc.fonts.ready;
+        const start = bounds();
+        let stable = true;
+        for (const mode of doc.querySelectorAll('.mode-btn')) {
+          mode.click();
+          get('flashcard').click();
+          stable &&= start === bounds() && get('answerView').offsetHeight > 0;
+          get('flashcard').click();
+          stable &&= start === bounds() && get('answerView').offsetHeight === 0;
+        }
+        // Keep the same example in each viewport to make wrapping easy to compare.
+        doc.querySelector('[data-mode="hiragana"]').click();
+        // Selecting a grid item normally scrolls the page to the card.
+        get('flashcard').scrollIntoView = () => {};
+        Array.from(get('kanaGrid').children).find(btn => btn.textContent === 'と').click();
+        get('flashcard').click();
+        get('animeEaster').classList.add('hidden');
+        get('wordLevel').textContent = 'N3';
+        get('wordText').textContent = 'とんでもない';
+        get('wordReading').innerHTML = '<span lang="ja"><mark>と</mark>んでもない</span> <span class="romaji">tondemonai</span>';
+        get('wordMeaning').textContent = '豈有此理！';
+        get('wordEnglish').textContent = 'Outrageous, No way!';
+        const bottom = Math.ceil(Math.max(rect('newExample').bottom, rect('playSound').bottom));
+        const pass = stable && bottom <= height && doc.documentElement.scrollWidth <= width;
+        result.classList.toggle('fail', !pass);
+        result.textContent += ' · ' + (pass ? 'PASS' : 'FAIL') + ' · 答案底部 ' + bottom + ' px';
+      };
+      frame.srcdoc = source;
+      figure.append(result, frame);
+      document.querySelector('main').append(figure);
+    }
+  </script>
+</body>
+</html>
