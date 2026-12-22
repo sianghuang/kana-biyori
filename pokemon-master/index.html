@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="松本梨香〈めざせポケモンマスター〉完整日文歌詞整首跟讀：逐行假名、羅馬拼音與繁體中文翻譯，逐詞發音、連續朗讀和跟讀進度。">
+  <title>めざせポケモンマスター · 日文歌詞練習｜かな日和</title>
+  <link rel="stylesheet" href="../site-nav.css?v=20261213b">
+  <link rel="stylesheet" href="../stay-with-me/song.css?v=20261213">
+  <style>
+    @media (max-width: 520px) {
+      .hero { padding: 14px 16px; }
+      .hero .eyebrow, .hero-meta, .overline { display: none; }
+      .artist { margin: 0 0 4px; }
+      .hero h1 { font-size: clamp(20px, 6.8vw, 29px); }
+      .study { margin-top: 14px; }
+      .progress-rail { margin: 10px 0 12px; }
+      .player-controls, .study-toggles { width: 100%; }
+      .study-toggles button, .btn-play { flex: 1; }
+    }
+    @media (max-width: 370px) {
+      .player-controls label, .line-hint { display: none; }
+      .btn-play, .btn-stop { padding-inline: 7px; }
+      .btn-line-play { width: 100%; }
+    }
+  </style>
+  <script defer src="../site-nav.js?v=20261222a"></script>
+  <script defer src="../japanese-speech.js?v=20261027f"></script>
+  <script defer src="./lyrics.js?v=20261222a"></script>
+  <script defer data-word-breaks src="../song-practice.js?v=20261222a"></script>
+</head>
+<body>
+<header class="kn-header" data-site-nav data-page="pokemon-master" data-base="..">
+  <div class="kn-header-inner">
+    <a href="../" class="kn-brand" aria-label="返回かな日和首頁">
+      <span class="kn-seal" lang="ja" aria-hidden="true">か</span>
+      <span class="kn-brand-text"><strong lang="ja">かな日和</strong><small>KANA BIYORI</small></span>
+    </a>
+    <div class="kn-right">
+      <div data-nav-mount></div>
+      <div data-nav-mobile-toggle></div>
+    </div>
+  </div>
+</header>
+<div class="shell">
+  <main>
+    <header class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">ANIME SONG · JAPANESE LYRICS PRACTICE</span>
+        <p class="artist">松本梨香 · 1997</p>
+        <h1 lang="ja">めざせ<wbr>ポケモンマスター<span lang="zh-Hant">目標是神奇寶貝大師</span></h1>
+        <p class="hero-copy">點詞語聽發音，跟讀整行。熟悉後，試著隱藏讀音和中文再唱一次。</p>
+        <div class="hero-meta"><span>日文語音跟讀</span><span>假名與羅馬拼音</span><span>逐行練習進度</span></div>
+      </div>
+      <div class="vinyl" aria-hidden="true"><div class="vinyl-label"><span>POKÉMON</span><span>MASTER</span></div></div>
+    </header>
+    <section id="study" class="study" aria-labelledby="studyTitle" hidden>
+      <div class="study-header">
+        <div><span class="overline">LISTEN · REPEAT · REMEMBER</span><h2 id="studyTitle">整首跟讀練習</h2></div>
+        <span id="progressCount" class="progress-number">0 / 0 行</span>
+      </div>
+      <div class="progress-rail" role="progressbar" aria-label="歌詞練習完成率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><span id="progressFill"></span></div>
+      <div class="toolbar">
+        <div class="study-toggles" role="group" aria-label="背誦選項">
+          <button type="button" id="hideJapanese" aria-pressed="false">隱藏日文</button>
+          <button type="button" id="hideReadings" aria-pressed="false">隱藏讀音</button>
+          <button type="button" id="hideNotes" aria-pressed="false">隱藏中文</button>
+        </div>
+        <div class="player-controls">
+          <label for="speedSelect">語速</label>
+          <select id="speedSelect" aria-label="語音播放速度"><option value="0.7">慢速 0.7×</option><option value="0.85" selected>正常 0.85×</option><option value="1">原速 1×</option></select>
+          <button type="button" id="playAll" class="btn-play">♪ 連續朗讀</button>
+          <button type="button" id="stopAll" class="btn-stop" disabled>停止</button>
+        </div>
+      </div>
+      <div class="filter-row"><span id="lineCount" aria-live="polite"></span><span class="speech-hint">使用瀏覽器合成日語朗讀，非原唱歌曲音檔</span></div>
+      <div id="songContent" class="song-content"></div>
+    </section>
+    <section id="emptyPanel" class="empty-panel" aria-label="歌詞載入提示"><span class="empty-icon" aria-hidden="true">♪</span><h2>準備開始整首日文練習</h2><p>若歌詞未顯示，請重新整理頁面以重新載入內建的練習資料。</p></section>
+    <p class="disclaimer">歌詞著作權歸原權利人所有。本頁使用日語語音合成，發音與節奏可能和原唱不同。</p>
+  </main>
+  <footer><span>かな日和 · めざせポケモンマスター 歌詞練習</span><a href="../">回到五十音練習</a></footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

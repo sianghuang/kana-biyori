@@ -2,10 +2,11 @@
 (() => {
   const $=id=>document.getElementById(id);
   const speech=window.KanaJapaneseSpeech;
-  const PROGRESS='kana-biyori-butter-fly-progress-v1';
-  const MODE='kana-biyori-butter-fly-options-v1';
-  // The complete lyric practice is derived exclusively from text supplied by the user.
-  const BUILTIN=window.BUTTER_FLY_BUILTIN||'';
+  const songId=document.querySelector('[data-site-nav]').dataset.page;
+  const PROGRESS='kana-biyori-'+songId+'-progress-v1';
+  const MODE='kana-biyori-'+songId+'-options-v1';
+  const BUILTIN=window.SONG_LYRICS||'';
+  const wordBreaks=document.currentScript.hasAttribute('data-word-breaks');
   const KANA={
     あ:'a',い:'i',う:'u',え:'e',お:'o',か:'ka',き:'ki',く:'ku',け:'ke',こ:'ko',
     さ:'sa',し:'shi',す:'su',せ:'se',そ:'so',た:'ta',ち:'chi',つ:'tsu',て:'te',と:'to',
@@ -21,7 +22,7 @@
     にゃ:'nya',にゅ:'nyu',にょ:'nyo',ひゃ:'hya',ひゅ:'hyu',ひょ:'hyo',みゃ:'mya',みゅ:'myu',みょ:'myo',
     りゃ:'rya',りゅ:'ryu',りょ:'ryo',ぎゃ:'gya',ぎゅ:'gyu',ぎょ:'gyo',じゃ:'ja',じゅ:'ju',じょ:'jo',
     びゃ:'bya',びゅ:'byu',びょ:'byo',ぴゃ:'pya',ぴゅ:'pyu',ぴょ:'pyo',
-    てぃ:'ti',でぃ:'di',ふぁ:'fa',ふぃ:'fi',ふぇ:'fe',ふぉ:'fo',しぇ:'she',ちぇ:'che',じぇ:'je'
+    てぃ:'ti',でぃ:'di',ふぁ:'fa',ふぃ:'fi',ふぇ:'fe',ふぉ:'fo',しぇ:'she',ちぇ:'che',じぇ:'je',いぇ:'ye'
   };
   const isKana=s=>/^[ぁ-ゖァ-ヺー]+$/u.test(s);
   const toHiragana=text=>[...text].map(c=>{
@@ -73,8 +74,9 @@
   };
   function notice(msg){const el=$('toast');el.textContent=msg;el.hidden=false}
   // Each annotated span is parsed locally: 漢字[かんじ].
-  const RUBY=/([\p{Script=Han}々ヶヵ]+)\[([ぁ-ゖァ-ヺー]+)\]/gu;
+  const RUBY=/([\p{Script=Han}々ヶヵ]+|[A-Za-z]+)\[([ぁ-ゖァ-ヺー]+)\]/gu;
   function plainText(input){return input.replace(RUBY,(_match,word)=>word)}
+  function readText(input){return input.replace(RUBY,'$2').replace(/～/g,'ー')}
   function segments(text){
     if(!text)return [];
     if(typeof Intl!=='undefined'&&typeof Intl.Segmenter==='function'){
@@ -90,13 +92,23 @@
       if(match.index>offset)for(const word of segments(source.slice(offset,match.index))){
         result.push({word,reading:isKana(word)?word:'',roman:isKana(word)?romaji(word):''});
       }
-      result.push({word:match[1],reading:match[2],roman:romaji(match[2])});
+      result.push({word:match[1],reading:match[2],roman:romaji(match[2]),markup:match[0]});
       offset=match.index+match[0].length;
     }
     if(offset<source.length)for(const word of segments(source.slice(offset))){
       result.push({word,reading:isKana(word)?word:'',roman:isKana(word)?romaji(word):''});
     }
     return result;
+  }
+  // Keep names and inflected words together, even without Intl.Segmenter.
+  // A single tap can cover several readings, e.g. 鳴[な]き声[ごえ].
+  function markedTokens(source){
+    return source.split(/\||(\s+)/u).filter(Boolean).map(markup=>{
+      const word=plainText(markup);
+      const kana=readText(markup).replace(/[（）！？]/g,'');
+      const reading=({は:'わ',へ:'え',を:'お'})[kana]||kana;
+      return {word,reading,roman:romaji(reading),markup};
+    });
   }
   function parse(input){
     const normalized=input.replace(/\r\n?/g,'\n').trim();
@@ -110,10 +122,13 @@
       const separator=full.indexOf(' || ');
       const japanese=separator<0?full:full.slice(0,separator).trim();
       const note=separator<0?'':full.slice(separator+4).trim();
-      const display=plainText(japanese).trim();
+      const text=wordBreaks?japanese.replaceAll('|',''):japanese;
+      const display=plainText(text).trim();
       if(!display)continue;
       const key=results.length+'|'+display;
-      results.push({key,stanza,original:japanese,display,note,tokens:toTokens(japanese),number:results.length+1});
+      const spoken=wordBreaks?readText(text):display;
+      const tokens=wordBreaks?markedTokens(japanese):toTokens(japanese);
+      results.push({key,stanza,spoken,note,tokens,number:results.length+1});
     }
     return results;
   }
@@ -168,7 +183,7 @@
   function playLine(line,index){
     stopAudio();
     updatePlaying(index);
-    speech.speak(line.display,{preference:voicePreference(),rate:state.speed,lang:lineLang(line),
+    speech.speak(line.spoken,{preference:voicePreference(),rate:state.speed,lang:lineLang(line),
       onEnd:()=>updatePlaying(-1),
       onError:()=>{updatePlaying(-1);notice('語音播放失敗，可回首頁設定改用「基本發音」。')}
     });
@@ -177,7 +192,7 @@
     stopAudio();
     const word=token.word.trim();
     if(!word)return;
-    speech.speak(token.reading||word,{preference:voicePreference(),rate:state.speed*.93,lang:/^[A-Za-z]+$/.test(word)?'en-US':'ja-JP',
+    speech.speak(token.reading||word,{preference:voicePreference(),rate:state.speed*.93,lang:!token.reading&&/^[A-Za-z]+$/.test(word)?'en-US':'ja-JP',
       onError:()=>notice('無法播放這個詞語，請確認裝置是否支援日文語音。')});
   }
   function playAll(){
@@ -193,7 +208,7 @@
       updatePlaying(index);
       const card=$('songContent').querySelector('[data-index="'+index+'"]');
       if(card)card.scrollIntoView?.({block:'center',behavior:'smooth'});
-      const ok=speech.speak(state.lines[index].display,{
+      const ok=speech.speak(state.lines[index].spoken,{
         rate:state.speed,preference:voicePreference(),lang:lineLang(state.lines[index]),
         onEnd:()=>next(index+1),
         onError:()=>{stopAudio();notice('朗讀中斷，可選「基本發音」再試。')}
@@ -213,9 +228,15 @@
     btn.disabled=!speech?.supported();
     btn.title='聽這個詞語：'+word;
     btn.setAttribute('aria-label','朗讀詞語 '+word+(token.reading?'，讀音 '+token.reading:''));
-    if(token.reading&&/[\p{Script=Han}々ヶヵ]/u.test(word)){
+    if(token.markup?.includes('[')){
       const ruby=newEl('ruby');
-      ruby.append(newEl('rb','',word),newEl('rt','',token.reading));
+      let offset=0;
+      for(const match of token.markup.matchAll(RUBY)){
+        if(match.index>offset)ruby.append(newEl('rb','',token.markup.slice(offset,match.index)));
+        ruby.append(newEl('rb','',match[1]),newEl('rt','',match[2]));
+        offset=match.index+match[0].length;
+      }
+      if(offset<token.markup.length)ruby.append(newEl('rb','',token.markup.slice(offset)));
       btn.append(ruby);
     }else btn.append(newEl('span','token-word',word));
     btn.append(newEl('span','roman',token.roman||''));

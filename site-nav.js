@@ -64,6 +64,14 @@
           desc: '和田光司 · 數碼寶貝大冒險',
           path: 'butter-fly/',
           zone: 'song'
+        },
+        {
+          id: 'pokemon-master',
+          label: 'めざせポケモンマスター',
+          fullLabel: 'めざせポケモンマスター',
+          desc: '松本梨香 · 神奇寶貝',
+          path: 'pokemon-master/',
+          zone: 'song'
         }
       ]
     }

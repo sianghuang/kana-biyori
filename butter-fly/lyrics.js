@@ -1,6 +1,6 @@
 'use strict';
 // 依使用者提供的和田光司〈Butter-Fly〉歌詞拆句整理，補上假名讀音與繁體中文翻譯。
-window.BUTTER_FLY_BUILTIN = String.raw`
+window.SONG_LYRICS = String.raw`
 ゴキゲンな蝶[ちょう]になって || 化作心情愉悅的蝴蝶
 きらめく風[かぜ]に乗[の]って || 乘著閃耀的微風
 今[いま]すぐ キミに会[あ]いに行[い]こう || 現在立刻就去見你吧
