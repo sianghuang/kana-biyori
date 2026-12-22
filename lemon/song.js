@@ -74,7 +74,14 @@
     if(value!==undefined)node.textContent=value;
     return node;
   };
-  function notice(msg){const el=$('toast');el.textContent=msg;el.hidden=false}
+  let noticeTimer;
+  function notice(message){
+    clearTimeout(noticeTimer);
+    const target=$('toast');
+    target.textContent=message;
+    target.hidden=false;
+    noticeTimer=setTimeout(()=>{target.hidden=true},3500);
+  }
   // Each annotated span is parsed locally: 漢字[かんじ].
   const RUBY=/([\p{Script=Han}々ヶヵ]+)\[([ぁ-ゖァ-ヺー]+)\]/gu;
   function plainText(input){return input.replace(RUBY,(_match,word)=>word)}
@@ -152,7 +159,6 @@
     $('progressCount').textContent=done+' / '+total+' 行';
     $('progressFill').style.width=pct+'%';
     $('progressTrack').setAttribute('aria-valuenow',String(pct));
-    $('lineCount').textContent=total+' 行 · '+new Set(state.lines.map(l=>l.stanza)).size+' 段';
   }
   function updatePlaying(index){
     for(const card of $('songContent').querySelectorAll('.lyric-card')){
@@ -228,20 +234,14 @@
   function renderCards(){
     const host=$('songContent');
     host.replaceChildren();
-    let previousStanza=0;
     state.lines.forEach((line,i)=>{
-      if(previousStanza!==line.stanza){
-        previousStanza=line.stanza;
-        const h=newEl('div','verse-heading');
-        h.append(newEl('h3','','PART '+String(line.stanza).padStart(2,'0')),
-          newEl('span','','逐行日文練習'));
-        host.append(h);
-      }
       const completed=state.done.has(line.key);
       const card=newEl('article','lyric-card'+(completed?' completed':''));
       card.dataset.index=String(i);
+      if(i>0&&line.stanza!==state.lines[i-1].stanza)card.classList.add('stanza-start');
+      card.setAttribute('aria-label','第 '+line.stanza+' 段，第 '+line.number+' 行');
       const head=newEl('div','lyric-head');
-      const counter=newEl('span','line-number','第 '+String(line.number).padStart(2,'0')+' 行');
+      const counter=newEl('span','line-number',String(line.number).padStart(2,'0'));
       const actions=newEl('div','line-actions');
       const done=newEl('button','done-button',completed?'✓ 已練熟':'○ 標記練熟');
       done.type='button';
@@ -255,22 +255,19 @@
         done.setAttribute('aria-pressed',String(state.done.has(line.key)));
         renderProgress();
       });
-      actions.append(done);head.append(counter,actions);
+      const play=newEl('button','btn-line-play','聽這一行');
+      play.type='button';
+      play.disabled=!speech?.supported();
+      play.setAttribute('aria-label','播放第 '+line.number+' 行日文');
+      play.addEventListener('click',()=>playLine(line,i));
+      actions.append(done,play);
+      head.append(counter,actions);
       const words=newEl('div','lyric-main');
       words.lang='ja';
       words.setAttribute('aria-label','第 '+line.number+' 行逐詞練習');
       line.tokens.forEach(t=>words.append(makeToken(t)));
       card.append(head,words);
       if(line.note)card.append(newEl('p','line-note',line.note));
-      const footer=newEl('div','line-footer');
-      const hint=newEl('span','line-hint','點詞語聽音，再試著跟讀整行');
-      const play=newEl('button','btn-line-play','♪　聽這一行');
-      play.type='button';
-      play.disabled=!speech?.supported();
-      play.setAttribute('aria-label','播放第 '+line.number+' 行日文');
-      play.addEventListener('click',()=>playLine(line,i));
-      footer.append(hint,play);
-      card.append(footer);
       host.append(card);
     });
   }
@@ -294,7 +291,9 @@
     safeWrite(PROGRESS,[...state.done]);
     $('study').hidden=!state.lines.length;
     $('emptyPanel').hidden=!!state.lines.length;
-    $('studyTitle').textContent=custom?'我的歌詞跟讀練習':'Lemon 整首跟讀練習';
+    $('songTitle').textContent=custom?'自訂歌詞':'Lemon';
+    document.querySelector('.artist').hidden=custom;
+    document.querySelector('.import-panel summary').textContent=custom?'編輯歌詞':'自訂歌詞';
     $('playAll').disabled=!speech?.supported()||!state.lines.length;
     renderCards();renderProgress();
   }
@@ -308,11 +307,11 @@
     }
     const persisted=safeWrite(KEY,text);
     loadText(text,true);
-    $('importStatus').textContent=persisted?'已套用並保存在此瀏覽器。':'已套用，但此瀏覽器無法保存；關閉頁面後會遺失。';
+    $('importStatus').textContent=persisted?'已儲存在此瀏覽器。':'已套用，但此瀏覽器無法保存；關閉頁面後會遺失。';
   });
   $('resetLyrics').addEventListener('click',()=>{
     safeRemove(KEY);$('lyricsInput').value='';
     loadText(BUILTIN,false);
-    $('importStatus').textContent='已回到Lemon 整首跟讀練習。';
+    $('importStatus').textContent='已還原 Lemon。';
   });
 })();

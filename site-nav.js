@@ -25,13 +25,11 @@
     },
     {
       id: 'sentence',
-      label: '整句與語感',
       items: [
         {
           id: 'sentences',
           label: '名句練習',
           fullLabel: '名句練習',
-          desc: '精選 12 部經典名作・180 句深度日文跟讀',
           path: 'sentences/',
           zone: 'sentence'
         }
@@ -39,13 +37,13 @@
     },
     {
       id: 'song',
-      label: '歌詞跟讀練習',
+      label: '歌詞練習',
       items: [
         {
           id: 'stay-with-me',
           label: 'Stay With Me',
           fullLabel: 'Stay With Me',
-          desc: '松原みき · City Pop',
+          desc: '松原みき · 1979',
           path: 'stay-with-me/',
           zone: 'song'
         },
@@ -53,7 +51,7 @@
           id: 'lemon',
           label: 'Lemon',
           fullLabel: 'Lemon',
-          desc: '米津玄師 · J-Pop / 自訂歌詞',
+          desc: '米津玄師 · 2018',
           path: 'lemon/',
           zone: 'song'
         },
@@ -61,7 +59,7 @@
           id: 'butter-fly',
           label: 'Butter-Fly',
           fullLabel: 'Butter-Fly',
-          desc: '和田光司 · 數碼寶貝大冒險',
+          desc: '和田光司 · 1999',
           path: 'butter-fly/',
           zone: 'song'
         },
@@ -69,7 +67,7 @@
           id: 'pokemon-master',
           label: 'めざせポケモンマスター',
           fullLabel: 'めざせポケモンマスター',
-          desc: '松本梨香 · 神奇寶貝',
+          desc: '松本梨香 · 1997',
           path: 'pokemon-master/',
           zone: 'song'
         }
@@ -155,11 +153,6 @@
   dropdownPanel.id = 'knSongsMenu';
   dropdownPanel.hidden = true;
 
-  const heading = el('div', 'kn-dropdown-heading');
-  heading.append(
-    el('span', '', 'SONGS · 歌詞跟讀'),
-    el('span', '', songs.length + ' 首')
-  );
   const dropdownList = el('ul', 'kn-dropdown-list');
 
   for (const song of songs) {
@@ -179,7 +172,7 @@
     dropdownList.append(li);
   }
 
-  dropdownPanel.append(heading, dropdownList);
+  dropdownPanel.append(dropdownList);
   dropdown.append(dropdownBtn, dropdownPanel);
   nav.append(dropdown);
   mount.replaceWith(nav);
@@ -213,7 +206,7 @@
   for (const zone of ZONES) {
     const group = el('section', 'kn-mobile-group');
     group.dataset.zone = zone.id;
-    group.append(el('div', 'kn-mobile-group-title', zone.label));
+    if (zone.label) group.append(el('div', 'kn-mobile-group-title', zone.label));
 
     const ul = el('ul', 'kn-mobile-list');
     for (const item of zone.items) {
@@ -224,10 +217,8 @@
       if (active) a.setAttribute('aria-current', 'page');
 
       const copy = el('span', 'kn-mobile-copy');
-      copy.append(
-        el('span', 'kn-mobile-label', item.fullLabel),
-        el('span', 'kn-mobile-desc', item.desc)
-      );
+      copy.append(el('span', 'kn-mobile-label', item.fullLabel));
+      if (item.desc) copy.append(el('span', 'kn-mobile-desc', item.desc));
       a.append(copy);
       if (active) {
         a.append(el('span', 'kn-mobile-tag', '目前'));

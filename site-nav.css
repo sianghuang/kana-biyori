@@ -238,19 +238,6 @@
   display: none !important;
 }
 
-.kn-dropdown-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 5px 10px 8px;
-  margin-bottom: 4px;
-  border-bottom: 1px solid var(--kn-line-subtle);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  color: var(--kn-zone-song);
-}
-
 .kn-dropdown-list {
   list-style: none;
   margin: 0;
@@ -405,7 +392,6 @@
 }
 
 .kn-mobile-group[data-zone="kana"] .kn-mobile-group-title { color: var(--kn-zone-kana); }
-.kn-mobile-group[data-zone="sentence"] .kn-mobile-group-title { color: var(--kn-zone-sentence); }
 .kn-mobile-group[data-zone="song"] .kn-mobile-group-title { color: var(--kn-zone-song); }
 
 .kn-mobile-list {

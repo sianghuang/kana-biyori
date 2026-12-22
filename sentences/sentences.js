@@ -29,10 +29,13 @@
       localStorage.setItem(STUDY_KEY,JSON.stringify({hideReadings:state.hideReadings,hideMeaning:state.hideMeaning}));
     }catch{/* 無痕模式仍可正常練習 */}
   };
+  let noticeTimer;
   function notice(message){
+    clearTimeout(noticeTimer);
     const target=$('toast');
     target.textContent=message;
     target.hidden=false;
+    noticeTimer=setTimeout(()=>{target.hidden=true},3500);
   }
 
   // Shared Japanese TTS engine with native ja-JP fallback.
@@ -58,7 +61,7 @@
     if(written==='へ'&&part[2]==='e')return 'え';
     return reading||written;
   }
-  function phraseUnit(part){
+  function phraseUnit(part,end){
     const [surface,reading,roman]=part;
     const button=make('button','phrase-unit');
     button.type='button';
@@ -71,15 +74,15 @@
       ruby.append(make('rb','',surface),make('rt','',reading));
       display.append(ruby);
     }else display.textContent=surface;
+    if(end)display.append(end);
     button.append(display,make('span','unit-roman',roman));
     button.addEventListener('click',()=>say(spokenWord(part),.76));
     return button;
   }
   function cardFor(item,spotlight=false){
     const article=make('article','quote-card');
-    if(spotlight)article.classList.add('spotlight-card');
     const head=make('div','quote-head');
-    const badge=make('span','quote-label',item.series);
+    const source=spotlight&&state.series==='all'?[item.series,item.speaker].filter(Boolean).join(' · '):item.speaker;
     const favorited=state.favorites.has(item.id);
     const favorite=make('button','favorite'+(favorited?' active':''),favorited?'★':'☆');
     favorite.type='button';
@@ -90,30 +93,33 @@
       else state.favorites.add(item.id);
       save();render();
     });
-    head.append(badge,favorite);
-    article.append(head,make('h3','japanese',item.jp));
+    head.append(make('span','speaker',source));
+    article.append(head);
     const phrase=make('div','phrase-units');
     phrase.lang='ja';
-    phrase.setAttribute('aria-label','分詞讀音練習');
-    item.parts.forEach(part=>phrase.append(phraseUnit(part)));
+    phrase.setAttribute('role','group');
+    phrase.setAttribute('aria-label',item.jp);
+    item.parts.forEach((part,index)=>phrase.append(phraseUnit(part,index===item.parts.length-1?item.end:'')));
     article.append(phrase,make('p','meaning',item.zh));
-    const footer=make('div','quote-foot');
-    footer.append(make('span','',item.speaker?'人物 · '+item.speaker:'作品 · '+item.series));
-    article.append(footer);
     const controls=make('div','quote-controls');
-    const play=make('button','play-button','♪　整句播放');
+    const play=make('button','play-button','整句播放');
     play.type='button';
     play.disabled=!VOICE_READY;
     play.setAttribute('aria-label','播放完整日文句子：'+item.jp);
     play.addEventListener('click',()=>say(item.jp,.83));
     const copy=make('button','copy-button','複製日文');
     copy.type='button';
-    copy.addEventListener('click',()=>{
-      if(!navigator.clipboard?.writeText){notice('此瀏覽器無法自動複製，請長按句子複製。');return;}
-      navigator.clipboard.writeText(item.jp).then(()=>notice('已複製日文句子')).catch(()=>notice('無法複製，請長按句子。'));
+    copy.addEventListener('click',async()=>{
+      try{
+        await navigator.clipboard.writeText(item.jp);
+        notice('已複製日文句子');
+      }catch{
+        // Keep a selectable, unannotated copy available without clipboard access.
+        window.prompt('複製日文',item.jp);
+      }
     });
-    controls.append(play,copy);
-    article.append(controls);
+    controls.append(favorite,copy,play);
+    head.append(controls);
     return article;
   }
 
@@ -156,7 +162,7 @@
     document.body.classList.toggle('hide-readings',state.hideReadings);
     document.body.classList.toggle('hide-meaning',state.hideMeaning);
     const favBtn=$('favoriteToggle');
-    favBtn.textContent=state.favoritesOnly?'★ 只看收藏':'☆ 收藏';
+    favBtn.textContent=state.favoritesOnly?'★ 只看收藏':'☆ 只看收藏';
     favBtn.setAttribute('aria-pressed',String(state.favoritesOnly));
     $('readingToggle').textContent=state.hideReadings?'顯示讀音':'隱藏讀音';
     $('readingToggle').setAttribute('aria-pressed',String(state.hideReadings));
@@ -168,23 +174,22 @@
     $('seriesSelect').value=state.series;
     renderToggles();
     const found=matches();
-    $('resultCount').textContent=found.length+' 句';
+    $('resultCount').textContent=state.query||state.favoritesOnly?found.length+' 句':'';
     const host=$('sections');
     host.replaceChildren();
     for(const [seriesName] of SERIES_ORDER){
       const quotes=found.filter(line=>line.series===seriesName);
       if(!quotes.length)continue;
       const section=make('section','section');
-      const heading=make('div','section-heading');
-      heading.append(make('h2','',seriesName),make('span','section-count',quotes.length+' 句'));
+      if(state.series==='all')section.append(make('h2','section-heading',seriesName));
       const grid=make('div','quote-grid');
       quotes.forEach(quote=>grid.append(cardFor(quote)));
-      section.append(heading,grid);
+      section.append(grid);
       host.append(section);
     }
     if(!found.length){
       const empty=make('div','empty');
-      empty.append(make('h2','','找不到符合的名句'),make('p','',state.favoritesOnly?'目前沒有已收藏的名句，可先點卡片右上角 ☆ 加入收藏。':'換個關鍵字，或切換其他作品。'));
+      empty.append(make('p','',state.favoritesOnly&&!state.favorites.size?'尚無收藏':'找不到符合的名句'));
       const reset=make('button','reset-button','顯示全部');
       reset.type='button';
       reset.addEventListener('click',()=>{
@@ -197,12 +202,7 @@
     feature.replaceChildren();
     const selected=found.find(item=>item.id===state.spotlight);
     feature.hidden=!selected;
-    if(selected){
-      const heading=make('div','featured-heading');
-      heading.append(make('strong','','今日一句 · '+selected.series),
-        make('span','','✦'));
-      feature.append(heading,cardFor(selected,true));
-    }
+    if(selected)feature.append(cardFor(selected,true));
   }
 
   $('searchInput').addEventListener('input',event=>{
@@ -234,7 +234,6 @@
   $('meaningToggle').addEventListener('click',()=>{
     state.hideMeaning=!state.hideMeaning;save();renderToggles();
   });
-  $('totalLines').textContent=`${LINES.length} 句經典名句 · ${SERIES_ORDER.length} 部作品`;
   populateSeriesFilter();
   render();
 })();

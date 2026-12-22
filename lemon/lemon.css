@@ -1,29 +1,17 @@
-/* Lemon 與 Stay With Me 共用日系低彩度紅（蘇芳・臙脂）歌唱視覺系統，此處僅定義歌詞匯入區塊 */
-.import-panel {
-  margin: 20px 0;
-  padding: 16px 20px;
-  background: var(--paper);
-  border: 1.5px solid var(--line-strong);
-  border-radius: var(--radius);
-}
+.import-panel { margin-top: 8px; }
 .import-panel summary {
+  width: fit-content;
   cursor: pointer;
-  font-weight: 750;
-  font-size: 13.5px;
-  color: var(--ink);
+  font-weight: 650;
+  font-size: 13px;
+  color: var(--accent);
+  padding: 6px 0;
 }
 .import-panel p {
   font-size: 12px;
-  line-height: 1.8;
   color: var(--ink-2);
 }
-.import-panel label {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink);
-  margin: 12px 0 8px;
-}
+.import-panel p:empty { display: none; }
 .import-panel textarea {
   display: block;
   width: 100%;
@@ -34,7 +22,7 @@
   background: var(--paper);
   color: var(--ink);
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
 }
 .import-panel textarea:focus-visible {

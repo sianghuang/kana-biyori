@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="和田光司〈Butter-Fly〉完整日文歌詞整首跟讀：逐行假名、羅馬拼音與繁體中文翻譯，逐詞發音、連續朗讀和跟讀進度。">
   <title>Butter-Fly · 日文歌詞練習｜かな日和</title>
-  <link rel="stylesheet" href="../site-nav.css?v=20261213b">
-  <link rel="stylesheet" href="../stay-with-me/song.css?v=20261213">
-  <script defer src="../site-nav.js?v=20261222a"></script>
+  <link rel="stylesheet" href="../site-nav.css?v=20261222b">
+  <link rel="stylesheet" href="../stay-with-me/song.css?v=20261222b">
+  <script defer src="../site-nav.js?v=20261222b"></script>
   <script defer src="../japanese-speech.js?v=20261027f"></script>
   <script defer src="./lyrics.js?v=20261222a"></script>
-  <script defer src="../song-practice.js?v=20261222a"></script>
+  <script defer src="../song-practice.js?v=20261222b"></script>
 </head>
 <body>
 <header class="kn-header" data-site-nav data-page="butter-fly" data-base="..">
@@ -28,22 +28,15 @@
 </header>
 <div class="shell">
   <main>
-    <header class="hero">
-      <div class="hero-content">
-        <span class="eyebrow">ANIME SONG · JAPANESE LYRICS PRACTICE</span>
-        <p class="artist">和田光司 · 1999</p>
-        <h1>Butter-Fly<span>數碼寶貝大冒險</span></h1>
-        <p class="hero-copy">完整歌詞已準備好：逐行看假名與中文、逐詞聽發音、整首跟讀，慢慢記住日文的節奏。</p>
-        <div class="hero-meta"><span>日文語音跟讀</span><span>假名與羅馬拼音</span><span>逐行練習進度</span></div>
-      </div>
-      <div class="vinyl" aria-hidden="true"><div class="vinyl-label"><span>BUTTER</span><span>FLY</span></div></div>
+    <header class="song-header">
+      <h1 id="songTitle" lang="ja">Butter-Fly</h1>
+      <p class="artist" lang="ja">和田光司 · 1999</p>
     </header>
-    <section id="study" class="study" aria-labelledby="studyTitle" hidden>
-      <div class="study-header">
-        <div><span class="overline">LISTEN · REPEAT · REMEMBER</span><h2 id="studyTitle">整首跟讀練習</h2></div>
-        <span id="progressCount" class="progress-number">0 / 0 行</span>
+    <section id="study" aria-labelledby="songTitle" hidden>
+      <div class="progress">
+        <div class="progress-rail" role="progressbar" aria-label="練習完成率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><span id="progressFill"></span></div>
+        <span id="progressCount" aria-live="polite"></span>
       </div>
-      <div class="progress-rail" role="progressbar" aria-label="歌詞練習完成率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><span id="progressFill"></span></div>
       <div class="toolbar">
         <div class="study-toggles" role="group" aria-label="背誦選項">
           <button type="button" id="hideJapanese" aria-pressed="false">隱藏日文</button>
@@ -52,18 +45,16 @@
         </div>
         <div class="player-controls">
           <label for="speedSelect">語速</label>
-          <select id="speedSelect" aria-label="語音播放速度"><option value="0.7">慢速 0.7×</option><option value="0.85" selected>正常 0.85×</option><option value="1">原速 1×</option></select>
-          <button type="button" id="playAll" class="btn-play">♪ 連續朗讀</button>
+          <select id="speedSelect" aria-label="語音播放速度"><option value="0.7">0.7×</option><option value="0.85" selected>0.85×</option><option value="1">1×</option></select>
+          <button type="button" id="playAll" class="btn-play">連續朗讀</button>
           <button type="button" id="stopAll" class="btn-stop" disabled>停止</button>
         </div>
       </div>
-      <div class="filter-row"><span id="lineCount" aria-live="polite"></span><span class="speech-hint">使用瀏覽器合成日語朗讀，非原唱歌曲音檔</span></div>
       <div id="songContent" class="song-content"></div>
     </section>
-    <section id="emptyPanel" class="empty-panel" aria-label="歌詞載入提示"><span class="empty-icon" aria-hidden="true">♪</span><h2>準備開始整首日文練習</h2><p>若歌詞未顯示，請重新整理頁面以重新載入內建的練習資料。</p></section>
-    <p class="disclaimer">本站使用你提供的文字製作學習練習，歌詞著作權歸原權利人所有；本頁不收錄原唱音源。漢字已加上假名，羅馬拼音為輔助學習，連音與歌曲唱腔可能不同於語音合成。</p>
+    <p id="emptyPanel" role="status">歌詞未載入，請重新整理。</p>
   </main>
-  <footer><span>かな日和 · Butter-Fly 歌詞練習</span><a href="../">回到五十音練習</a></footer>
+  <footer><a href="../">回到五十音練習</a></footer>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
