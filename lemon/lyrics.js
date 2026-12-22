@@ -1,7 +1,7 @@
 'use strict';
 // Lemon lyrics and Chinese notes supplied by the user; readings added for study.
 // Preserve the user's line order, repeated lines, Japanese wording and translations.
-window.LEMON_BUILTIN = String.raw`
+window.SONG_LYRICS = String.raw`
 夢[ゆめ]ならばどれほどよかったでしょう || 如果這一切都是夢境那該有多好？
 未[いま]だにあなたのことを夢[ゆめ]にみる || 時至今日仍然會在夢中瞧見你的身影
 忘[わす]れた物[もの]を取[と]りに帰[かえ]るように || 像是來取回曾經遺忘的事物
